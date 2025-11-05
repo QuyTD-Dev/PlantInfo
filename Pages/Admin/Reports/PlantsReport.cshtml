@@ -1,0 +1,30 @@
+@page "/api/plants-report"
+@model PlantInfo.Pages.Reports.PlantsReportModel;
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Báo cáo cây trồng</title>
+    <script src="https://unpkg.com/@@grapecity/activereports/dist/activereports.min.js"></script>
+</head>
+
+<body>
+    <div id="viewer"></div>
+    <script>
+        // Đọc file report rdl-json
+        Promise.all([
+            fetch('/Reports/PlansReport.rdl-json').then(res => res.json()),
+            fetch('/api/plants-report').then(res => res.json())
+        ]).then(([reportDef, plantsData]) => {
+            // Kiểm tra tên DataSource trong file rdl-json
+            // Designer đặt tên là "PlantsData"
+            const viewer = new ActiveReports.Viewer("#viewer");
+
+            // Dữ liệu truyền vào phải có key trùng với DataSourceName
+            viewer.open(reportDef, { PlantsData: plantsData });
+        });
+    </script>
+</body>
+
+</html>

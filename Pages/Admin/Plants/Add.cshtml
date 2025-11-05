@@ -1,0 +1,193 @@
+@page
+@model PlantInfo.Pages.Admin.Plants.AddModel
+@{
+    ViewData["Title"] = "Add New Plant";
+    Layout = "_AdminLayout";
+}
+
+<h1 class="mb-4"><i class="fas fa-plus-circle me-2"></i>Add New Plant</h1>
+
+<partial name="_PlantFormPartial" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            // Khởi tạo Select2 với search luôn bật và ẩn gợi ý khi chưa gõ
+            $('.select2').select2({
+                tags: true,
+                placeholder: "Select or add options",
+                width: '100%',
+                minimumInputLength: 1
+            });
+
+            // Hàm lọc option theo input search riêng
+            function bindSearch(inputId, selectId) {
+                $('#' + inputId).on('keyup', function () {
+                    var term = $(this).val().toLowerCase();
+                    $("#" + selectId + " option").each(function () {
+                        $(this).toggle($(this).text().toLowerCase().indexOf(term) > -1);
+                    });
+                });
+            }
+
+            bindSearch('searchCategories', 'categoriesSelect');
+            bindSearch('searchTags', 'tagsSelect');
+            bindSearch('searchDiseases', 'diseasesSelect');
+
+            // Thêm Care Instruction mới
+            @* document.getElementById('addCareInstruction').addEventListener('click', function () {
+                var container = document.getElementById('careInstructions');
+                var index = container.querySelectorAll('input').length;
+                var row = document.createElement('div');
+                row.className = 'row g-2 mb-2';
+                row.innerHTML = `
+                                <div class="col-md-12">
+                                    <input type="text" name="CareInstructions[${index}].Content" class="form-control" placeholder="Instruction content" />
+                                </div>`;
+                container.appendChild(row);
+            }); *@
+
+                // Thêm Image URL mới
+                document.getElementById('addImageUrl').addEventListener('click', function () {
+                    console.log("Button 'Add Image URL' clicked");
+                    var container = document.getElementById('imageUrls');
+                    if (!container) {
+                        console.warn("Không tìm thấy container #imageUrls");
+                        return;
+                    }
+                    var index = container.querySelectorAll('input').length;
+                    console.log("Số lượng instruction hiện tại:", index);
+                    var row = document.createElement('div');
+                    row.className = 'row g-2 mb-2';
+                    row.innerHTML = `
+                                                        <div class="col-md-12">
+                                                            <input type="text" name="ImageUrls[${index}]" class="form-control" placeholder="https://example.com/image.jpg" />
+                                                        </div>`;
+                    container.appendChild(row);
+                    console.log("Đã thêm dòng mới cho CareInstructions");
+                });
+        });
+    </script>
+
+
+    <script>
+        $(document).ready(function () {
+            function reIndexCareInstructions() {
+                $('#careInstructions .care-row').each(function (idx, row) {
+                    $(row).find('input').attr('name', `CareInstructions[${idx}].Content`);
+                });
+            }
+
+            // Thêm dòng mới
+            $('#addCareInstruction').on('click', function () {
+                var container = $('#careInstructions');
+                var idx = container.find('.care-row').length;
+                var row = $(`
+                                            <div class="row g-2 mb-2 care-row">
+                                                <div class="col-md-11">
+                                                    <input type="text" name="CareInstructions[${idx}].Content" class="form-control" placeholder="Instruction content" />
+                                                </div>
+                                                <div class="col-md-1 d-flex align-items-center">
+                                                    <button type="button" class="btn btn-sm btn-danger remove-care">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                                `);
+                container.append(row);
+                // Không cần re-index vì vừa thêm cuối
+            });
+
+            // Xóa dòng
+            $('#careInstructions').on('click', '.remove-care', function () {
+                $(this).closest('.care-row').remove();
+                reIndexCareInstructions();
+            });
+        });
+    </script>
+
+    <script>
+
+
+        $(document).ready(function () {
+            $('#generate-ai-data').on('click', function () {
+                console.log("--- [FRONTEND] Nút 'Sinh dữ liệu AI' đã được nhấn. ---");
+                var plantName = $('#Plant_ScientificName').val() || $('#Plant_CommonName').val();
+                console.log("[FRONTEND] Lấy tên cây: ", plantName);
+                if (!plantName) {
+                    alert('Vui lòng nhập Tên Khoa Học hoặc Tên Thường Gọi trước.');
+                    return;
+                }
+
+                // Hiển thị trạng thái loading
+                $('#ai-status').show();
+                $(this).prop('disabled', true);
+                var requestUrl = '@Url.Page(null, "GenerateInfo")';
+                console.log("[FRONTEND] Chuẩn bị gửi AJAX đến URL: ", requestUrl);
+
+                $.ajax({
+                    type: 'POST',
+                    // Sử dụng Url.Page để tạo URL chính xác đến handler
+                    url: requestUrl,
+                    data: {
+                        plantName: plantName
+                    },
+                    // Thêm Antiforgery Token để bảo mật
+                    headers: {
+                        'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function (data) {
+                        console.log("[FRONTEND] AJAX thành công! Dữ liệu nhận được:", data);
+                        // Điền dữ liệu vào form
+                        $('#Plant_ScientificName').val(data.scientificName);
+                        $('#Plant_CommonName').val(data.commonName);
+                        $('#Plant_Description').val(data.description);
+                        $('#Plant_Origin').val(data.origin);
+                        $('#Plant_TooltipText').val(data.tooltipText);
+
+                        // Taxonomy
+                        $('#Plant_Taxonomy_Kingdom').val(data.kingdom);
+                        $('#Plant_Taxonomy_Phylum').val(data.phylum);
+                        $('#Plant_Taxonomy_Class').val(data.class);
+                        $('#Plant_Taxonomy_Order').val(data.order);
+                        $('#Plant_Taxonomy_Family').val(data.family);
+                        $('#Plant_Taxonomy_Genus').val(data.genus);
+                        $('#Plant_Taxonomy_Species').val(data.species);
+
+                        // Care Instructions
+                        var careContainer = $('#careInstructions');
+                        careContainer.empty(); // Xóa các hướng dẫn cũ
+                        if (data.careInstructions && data.careInstructions.length > 0) {
+                            data.careInstructions.forEach(function (instruction, index) {
+                                var row = `
+                                    <div class="row g-2 mb-2 care-row">
+                                        <div class="col-md-11">
+                                            <input type="text" name="CareInstructions[${index}].Content" value="${instruction}" class="form-control" />
+                                        </div>
+                                        <div class="col-md-1 d-flex align-items-center">
+                                            <button type="button" class="btn btn-sm btn-danger remove-care"><i class="fas fa-trash"></i></button>
+                                        </div>
+                                    </div>`;
+                                careContainer.append(row);
+                            });
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("--- [FRONTEND] AJAX GẶP LỖI! ---");
+                        console.error("Status Code: ", xhr.status); // Ví dụ: 404, 500
+                        console.error("Status Text: ", xhr.statusText); // Ví dụ: Not Found, Internal Server Error
+                        console.error("Response Text: ", xhr.responseText); // Nội dung lỗi từ server
+                        alert('Lỗi: ' + xhr.responseText);
+                    },
+                    complete: function () {
+                        // Ẩn trạng thái loading và bật lại nút
+                        console.log("--- [FRONTEND] AJAX hoàn tất (dù thành công hay thất bại). ---");
+                        $('#ai-status').hide();
+                        $('#generate-ai-data').prop('disabled', false);
+                    }
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,184 @@
+@page
+@model PlantInfo.Pages.Enduser.Search.IndexModel
+@{
+    ViewData["Title"] = "Tìm kiếm nâng cao";
+    // Layout = "_EndUserLayout";
+}
+@* <link rel="stylesheet" href="~/css/enduser-search.css" /> *@
+<link rel="stylesheet" href="~/css/enduser-style.css" />
+
+<div class="container py-5">
+    <h2 class="text-center text-success mb-4">Tìm kiếm cây trồng</h2>
+
+    <!-- Bộ lọc nâng cao -->
+    <form method="get" class="row g-3 mb-4" id="searchForm">
+        <div class="col-md-4 position-relative">
+            <input type="text" name="keyword" class="form-control" placeholder="Nhập tên cây, đặc điểm..."
+                value="@Model.Keyword" id="searchInput" autocomplete="off" />
+            <ul class="list-group position-absolute" id="suggestionBox"
+                style="z-index: 2; display: none; max-height: 200px; overflow-y: auto;"></ul>
+        </div>
+        <div class="col-md-2">
+            <select name="categoryId" class="form-select">
+                <option value="">-- Danh mục --</option>
+                @foreach (var cat in Model.Categories)
+                {
+                    <option value="@cat.CategoryId" selected="@(Model.CategoryId == cat.CategoryId)">
+                        @cat.Name
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="tagId" class="form-select">
+                <option value="">-- Thẻ --</option>
+                @foreach (var tag in Model.Tags)
+                {
+                    <option value="@tag.TagId" selected="@(Model.TagId == tag.TagId)">
+                        @tag.Name
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="growthTypeId" class="form-select">
+                <option value="">-- Loại sinh trưởng --</option>
+                @foreach (var gt in Model.GrowthTypes)
+                {
+                    <option value="@gt.GrowthTypeId" selected="@(Model.GrowthTypeId == gt.GrowthTypeId)">
+                        @gt.Name
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-success">Tìm kiếm</button>
+        </div>
+
+        <!-- Tích hợp PlantNet nhận diện ảnh -->
+        <div class="col-md-12 mt-3">
+            <div class="input-group">
+                <input type="file" id="plantnetImage" accept="image/*" class="form-control" style="max-width: 200px;">
+                <select id="plantnetOrgan" class="form-select" style="max-width: 120px;">
+                    <option value="">Bộ phận</option>
+                    <option value="leaf">Lá</option>
+                    <option value="flower">Hoa</option>
+                    <option value="fruit">Quả</option>
+                    <option value="bark">Vỏ cây</option>
+                </select>
+                <button type="button" id="plantnetBtn" class="btn btn-outline-success">Nhận diện ảnh</button>
+            </div>
+            <div id="plantnetResult" style="margin-top:5px; color: #444;"></div>
+        </div>
+    </form>
+
+    <!-- Kết quả & phân trang động -->
+    <div id="searchResultContainer">
+        @await Html.PartialAsync("_SearchListPartial", Model)
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Phân trang động
+        $(document).on('click', '.search-page-link', function (e) {
+            e.preventDefault();
+            const url = $(this).attr('href');
+            $.get('/Enduser/Search?handler=SearchListPartial&' + url.split('?')[1], function (html) {
+                $('#searchResultContainer').html(html);
+            }).fail(function (xhr) {
+                alert('Không thể tải dữ liệu trang!');
+            });
+        });
+
+        // Submit search ajax
+        $('#searchForm').on('submit', function (e) {
+            e.preventDefault();
+            const query = $(this).serialize();
+            $.get('/Enduser/Search?handler=SearchListPartial&' + query, function (html) {
+                $('#searchResultContainer').html(html);
+            }).fail(function (xhr) {
+                alert('Không thể tải dữ liệu!');
+            });
+        });
+
+        // Autocomplete gợi ý
+        $('#searchInput').on('input', function () {
+            const val = $(this).val();
+            if (val.length < 1) {
+                $('#suggestionBox').hide();
+                return;
+            }
+            $.get('/Enduser/Search?handler=Suggestions&query=' + encodeURIComponent(val), function (data) {
+                const box = $('#suggestionBox');
+                box.empty();
+                if (data.length === 0) {
+                    box.hide();
+                    return;
+                }
+                data.forEach(function (item) {
+                    box.append('<li class="list-group-item suggestion-item" style="cursor:pointer;">' + item + '</li>');
+                });
+                box.show();
+            });
+        });
+        $(document).on('click', '.suggestion-item', function () {
+            $('#searchInput').val($(this).text());
+            $('#suggestionBox').hide();
+        });
+        $(document).click(function (e) {
+            if (!$(e.target).closest('#searchInput').length) {
+                $('#suggestionBox').hide();
+            }
+        });
+
+        // PlantNet nhận diện ảnh
+        $('#plantnetBtn').on('click', function () {
+            const fileInput = document.getElementById('plantnetImage');
+            const organInput = document.getElementById('plantnetOrgan');
+            const resultDiv = document.getElementById('plantnetResult');
+            if (!fileInput.files[0]) {
+                resultDiv.innerText = "Vui lòng chọn ảnh cây trồng!";
+                console.log("Không có file nào được chọn.");
+                return;
+            }
+            const file = fileInput.files[0];
+            const organ = organInput.value;
+            const formData = new FormData();
+            formData.append('images', file);
+            formData.append('organ', organ);
+
+            console.log("Đang gửi request nhận diện ảnh...");
+            console.log("File:", file);
+            console.log("Organ:", organ);
+
+            resultDiv.innerText = "Đang nhận diện...";
+
+            fetch('/Enduser/AI/PlantNetIdentify', {
+                method: 'POST',
+                body: formData
+            })
+                .then(resp => {
+                    console.log("Đã nhận phản hồi từ server, status:", resp.status);
+                    return resp.json();
+                })
+                .then(data => {
+                    console.log("Dữ liệu trả về từ server:", data);
+                    resultDiv.innerHTML = data.html || "Không nhận diện được!";
+                    // Tự động điền tên khoa học vào ô tìm kiếm (nếu có)
+                    const match = data.html && data.html.match(/Tên khoa học:\s*<b>([^<]+)<\/b>/);
+                    if (match && match[1]) {
+                        console.log("Tên khoa học nhận diện được:", match[1]);
+                        $('#searchInput').val(match[1]);
+                    } else {
+                        console.log("Không tìm thấy tên khoa học trong kết quả trả về.");
+                    }
+                })
+                .catch((err) => {
+                    console.error("Lỗi khi gọi PlantNet hoặc xử lý dữ liệu:", err);
+                    resultDiv.innerText = "Lỗi khi nhận diện ảnh, vui lòng thử lại!";
+                });
+        });
+    </script>
+}

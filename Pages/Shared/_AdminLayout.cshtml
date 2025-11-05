@@ -1,0 +1,273 @@
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<PlantInfo.Models.PinfoUser> UserManager
+@inject SignInManager<PlantInfo.Models.PinfoUser> SignInManager
+
+@{
+    bool isAdmin = false;
+    if (SignInManager.IsSignedIn(User))
+    {
+        var currentUser = await UserManager.GetUserAsync(User);
+        if (currentUser != null)
+        {
+            var roles = await UserManager.GetRolesAsync(currentUser);
+            isAdmin = roles.Contains("Admin") || roles.Contains("super_admin");
+        }
+    }
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PlantInfo Admin</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Select2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@latest/dist/css/select2.min.css" rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="~/css/admin-layout.css" rel="stylesheet" />
+
+    @* <link href="https://cdn.jsdelivr.net/npm/jquery-json-viewer@1.4.0/json-viewer.css" rel="stylesheet" /> *@
+
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <div id="sidebarHoverZone"></div> <!-- Vùng hover -->
+    <div class="d-flex">
+        <!-- SIDEBAR -->
+        <nav class="bg-dark text-white vh-100 shadow-sm">
+            <div class="mb-4 text-center sidebar-brand">
+                @* <img src="/uploads/images/logo.png" alt="Logo" class="img-fluid mb-2" style="max-height: 50px;" /> *@
+                <i class="fas fa-leaf me-2 fa-5x logo mb-2"></i>
+                <h5 class="fw-bold">PlantInfo Admin</h5>
+            </div>
+            <ul class="nav flex-column mb-4 sidebar-item">
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white sidebar-link" asp-page="/Admin/Dashboard/Index">
+                        <i class="fas fa-tachometer-alt me-2"></i> <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white sidebar-link" asp-page="/Admin/Plants/Index">
+                        <i class="fas fa-seedling me-2"></i> <span>Plants</span>
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white sidebar-link" asp-page="/Admin/Reports/Index">
+                        <i class="fas fa-chart-bar me-2"></i> <span>Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white sidebar-link" asp-page="/Admin/AuditLogs/AuditLog">
+                        <i class="fas fa-clipboard-list me-2"></i> <span>Audit Log</span>
+                    </a>
+                </li>
+
+                <li class="nav-item mb-5">
+                    <a class="nav-link text-white sidebar-link" asp-page="/Admin/Users/Index">
+                        <i class="fas fa-users-cog me-2"></i> <span>Accounts</span>
+                    </a>
+                </li>
+                <li class="nav-item mb-5">
+                    <img class="logo img-fluid" src="/uploads/images/logo.png" alt="logo">
+                </li>
+                <li class="nav-item">
+                    @* <a class="nav-link text-white sidebar-link" asp-page="/Authentication/Logout">
+                        <i class="fas fa-sign-out-alt me-2"></i> <span>Logout</span>
+                    </a> *@
+                    <form method="post" asp-page="/Authentication/Logout">
+                        <button type="submit" class="nav-link text-white sidebar-link">
+                            <i class="fas fa-sign-out-alt me-2"></i>Đăng xuất
+                        </button>
+                    </form>
+                </li>
+            </ul>
+
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex-grow-1 admin-main">
+            <header class="bg-light border-bottom px-4 py-2 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-semibold text-white">@ViewData["Title"]</h5>
+                <div class="d-flex align-items-center gap-2">
+                    <button id="toggleSidebar" class="btn btn-sm btn-outline-light" data-bs-toggle="tooltip"
+                        title="Thu gọn menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <button id="toggleDarkMode" class="btn btn-sm btn-outline-light" data-bs-toggle="tooltip"
+                        title="Chuyển chế độ sáng/tối">
+                        <i id="toggleDarkModeIcon" class="fas fa-moon"></i>
+                    </button>
+                    @if (isAdmin)
+                    {
+                        <a href="/Enduser" class="btn btn-outline-warning ms-2" title="Chuyển sang giao diện người dùng">
+                            <i class="fas fa-exchange-alt me-1"></i> Chuyển sang Enduser
+                        </a>
+                    }
+                    <div class="dropdown">
+                        <a class="btn btn-outline-light dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            Admin
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li><a class="dropdown-item" asp-page="/Account/Profile"><i
+                                        class="fas fa-id-badge me-2"></i> Hồ sơ</a></li>
+                            <li>
+                                @* <a class="dropdown-item text-danger" asp-page="/Authentication/Logout"><i class="fas fa-sign-out-alt me-2"></i> Logout</a> *@
+                                <form method="post" asp-page="/Authentication/Logout">
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="fas fa-sign-out-alt me-2"></i>Đăng xuất
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+
+
+                </div>
+            </header>
+
+            <main class="p-4 flex-grow-1">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-auto shadow-sm">
+        © @DateTime.Now.Year PlantInfo Admin Dashboard
+    </footer>
+
+    <!-- Toast thông báo -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+        <div id="adminToast" class="toast align-items-center text-white bg-success border-0" role="alert"
+            aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="adminToastMessage"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Đóng"></button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Popper -->
+    @* <script src="https://cdn.jsdelivr.net/npm/@@popperjs/core@2.11.8/dist/umd/popper.min.js"></script> *@
+
+    <!-- Bootstrap -->
+    @* <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"></script> *@
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- #2: Log kiểm tra Bootstrap, Popper và Dropdown -->
+    <script>
+        // Kiểm tra Bootstrap JS đã được load chưa
+        @* if (window.bootstrap) {
+            console.log("[Check] Bootstrap JS đã được load:", bootstrap);
+        } else {
+            console.error("[Check] Bootstrap JS chưa được load hoặc có lỗi khi tải.");
+        } *@
+
+            // Kiểm tra đối tượng Dropdown của Bootstrap
+            @* if (window.bootstrap && bootstrap.Dropdown) {
+            console.log("[Check] Bootstrap Dropdown đã sẵn sàng:", bootstrap.Dropdown);
+        } else {
+            console.error("[Check] Bootstrap Dropdown chưa sẵn sàng.");
+        } *@
+
+            // Kiểm tra Popper (không cần nếu dùng bootstrap.bundle.min.js)
+            @* if (window.Popper) {  
+            console.log("[Check] Popper đã được load:", Popper);
+        } else {
+            console.warn("[Check] Popper chưa được load hoặc không cần thiết nếu dùng Bootstrap bundle.");
+        } *@
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const adminDropdown = document.querySelector('.dropdown-toggle');
+                if (adminDropdown) {
+                    adminDropdown.addEventListener('click', function (e) {
+                        @* console.log("[Check] Click vào Admin dropdown"); *@
+                });
+                } else {
+                    @* console.error("[Check] Không tìm thấy nút dropdown-toggle"); *@
+            }
+
+                // Tạo instance Dropdown bằng code để kiểm tra lỗi
+                if (adminDropdown && window.bootstrap && bootstrap.Dropdown) {
+                    try {
+                        const dd = new bootstrap.Dropdown(adminDropdown);
+                        @* console.log("[Check] Dropdown instance đã tạo:", dd); *@
+                } catch (err) {
+                        @* console.error("[Check] Lỗi khi tạo Bootstrap Dropdown:", err); *@
+                }
+                }
+            });
+    </script>
+
+    <!-- Select2 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <!-- Tương tác UI -->
+    <script>
+        function showToast(message) {
+            const toastEl = document.getElementById('adminToast');
+            const toastMsg = document.getElementById('adminToastMessage');
+            toastMsg.textContent = message;
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const hour = new Date().getHours();
+
+            // Tooltip
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(el => new bootstrap.Tooltip(el));
+
+            // Restore state
+            const savedDark = localStorage.getItem('darkMode');
+            const savedSidebar = localStorage.getItem('sidebarCollapsed');
+
+            if (savedDark === 'true' || (savedDark === null && (hour >= 18 || hour < 6))) {
+                document.body.classList.add('dark-mode');
+                document.getElementById('toggleDarkModeIcon')?.classList.replace('fa-moon', 'fa-sun');
+            }
+
+            if (savedSidebar === 'true') {
+                document.body.classList.add('sidebar-collapsed');
+            }
+
+            // Toggle Dark Mode
+            document.getElementById('toggleDarkMode')?.addEventListener('click', function () {
+                document.body.classList.toggle('dark-mode');
+                const isDark = document.body.classList.contains('dark-mode');
+                localStorage.setItem('darkMode', isDark);
+                const icon = document.getElementById('toggleDarkModeIcon');
+                icon.classList.toggle('fa-moon');
+                icon.classList.toggle('fa-sun');
+                showToast(isDark ? 'Đã bật chế độ tối' : 'Đã tắt chế độ tối');
+            });
+
+            // Toggle Sidebar
+            document.getElementById('toggleSidebar')?.addEventListener('click', function () {
+                document.body.classList.toggle('sidebar-collapsed');
+                const isCollapsed = document.body.classList.contains('sidebar-collapsed');
+                localStorage.setItem('sidebarCollapsed', isCollapsed);
+                showToast(isCollapsed ? 'Đã thu gọn menu' : 'Đã mở rộng menu');
+            });
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+
+</html>

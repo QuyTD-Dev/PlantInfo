@@ -1,0 +1,482 @@
+@page
+@model PlantInfo.Pages.Enduser.IndexModel
+@{
+    ViewData["Title"] = "Trang chủ";
+    @* Layout = "_EndUserLayout"; *@
+}
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/enduser-index.css" />
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <div class="main-wrapper">
+        <section class="hero-section text-white"
+            style="background-image: url('/uploads/images/hero-plant.png'); border-radius: 25px;">
+            <div class="container py-5 text-center">
+                @* container *@
+                <h1 class="display-4 fw-bold section-title fade-in fade-delay-1">Khám phá thế giới cây trồng</h1>
+                <p class="lead fade-in fade-delay-2">Tìm kiếm, học hỏi và quản lý thông tin cây trồng một cách dễ dàng
+                </p>
+
+                <!-- Form tìm kiếm có gợi ý -->
+                <div class="search-wrapper fade-in fade-delay-3">
+                    <form method="get" action="/Enduser" class="search-form search-location">
+                        <input type="text" name="search" id="searchInput" class="search-input"
+                            placeholder="Tìm theo tên, loại, danh mục..." autocomplete="off" />
+                        <button type="submit" class="search-button">
+                            <i class="icon ion-ios-search"></i>
+                        </button>
+
+                        <!-- Gợi ý động -->
+                        <div id="suggestionBox" class="suggestion-box">
+                            @foreach (var plant in Model.PlantSuggestions)
+                            {
+                                var image = plant.PinfoPlantImages.FirstOrDefault();
+                                var src = image?.FileType == "url" ? image.FilePath : Url.Content(image?.FilePath ?? "");
+                                <a class="suggestion-item" href="/Enduser/Plants/Details/@plant.PlantId"
+                                    data-keyword="@plant.CommonName">
+                                    <img src="@src" alt="@plant.CommonName" />
+                                    <span>@plant.CommonName</span>
+                                </a>
+                            }
+                        </div>
+                    </form>
+
+                    <div id="imageSearchResult" style="margin-top:10px; color: #333;"></div>
+                </div>
+
+                <!-- Nút cuộn xuống -->
+                <div class="mouse mt-5 fade-in fade-delay-4">
+                    <a href="#highlight" class="mouse-icon">
+                        <div class="mouse-wheel"><span class="ion-ios-arrow-round-down"></span></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="features-section py-5 bg-light">
+            <div class="container">
+                @* container *@
+                <h2 class="text-center text-success mb-4 section-title fade-in fade-delay-1">Tính năng nổi bật</h2>
+                <div class="row text-center">
+                    <!-- Khối 1 -->
+                    <div class="col-md-4 mb-4 fade-in fade-delay-2">
+                        <a href="/Enduser/Plants" class="feature-link d-block p-3 h-100 text-decoration-none text-dark">
+                            <i class="fas fa-seedling fa-3x text-success mb-3"></i>
+                            <h5>Thông tin cây trồng</h5>
+                            <p>Tra cứu chi tiết về đặc điểm, phân loại, nguồn gốc và hình ảnh cây.</p>
+                        </a>
+                    </div>
+                    <!-- Khối 2 -->
+                    <div class="col-md-4 mb-4 fade-in fade-delay-3">
+                        <a href="/Enduser/Categories"
+                            class="feature-link d-block p-3 h-100 text-decoration-none text-dark">
+                            <i class="fas fa-tags fa-3x text-success mb-3"></i>
+                            <h5>Danh mục & thẻ</h5>
+                            <p>Phân loại cây theo danh mục, gắn thẻ để dễ dàng quản lý và tìm kiếm.</p>
+                        </a>
+                    </div>
+                    <!-- Khối 3 -->
+                    <div class="col-md-4 mb-4 fade-in fade-delay-4">
+                        <a href="/Enduser/Care" class="feature-link d-block p-3 h-100 text-decoration-none text-dark">
+                            <i class="fas fa-notes-medical fa-3x text-success mb-3"></i>
+                            <h5>Hướng dẫn & bệnh cây</h5>
+                            <p>Hiển thị hướng dẫn chăm sóc và các bệnh thường gặp của từng loại cây.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Cây trồng nổi bật -->
+        <section id="highlight" class="highlight-section py-5 position-relative">
+            <div class="container">
+                @* container *@
+                <h2 class="text-center text-success mb-4 section-title fade-in fade-delay-1">Cây trồng nổi bật</h2>
+
+                @* Chia cây trồng thành các nhóm *@
+                @{
+                    var groupSize = 6;
+                    var plantGroups = Model.HighlightedPlants
+                    .Select((plant, index) => new { plant, index })
+                    .GroupBy(x => x.index / groupSize)
+                    .ToList();
+                }
+
+                <div id="plantGroupContainer" class="position-relative">
+                    @for (int i = 0; i < plantGroups.Count; i++)
+                    {
+                        var group = plantGroups[i];
+                        var isActive = i == 0 ? "active" : "d-none";
+
+                        <div class="row plant-group fade-group @isActive" data-group-index="@i">
+                            @foreach (var item in group)
+                            {
+                                var plant = item.plant;
+                                var image = plant.PinfoPlantImages.FirstOrDefault();
+                                var src = image?.FileType == "url" ? image.FilePath : Url.Content(image?.FilePath ?? "");
+
+                                <div class="col-md-4 mb-4">
+                                    <div class="card shadow-sm h-100">
+                                        <img src="@src" class="card-img-top" alt="@plant.CommonName" />
+                                        <div class="card-body">
+                                            <h5 class="card-title">@plant.ScientificName</h5>
+                                            <p class="card-text text-muted">@plant.CommonName</p>
+
+                                            <div class="mb-2">
+                                                @foreach (var cat in plant.Categories)
+                                                {
+                                                    <span class="badge bg-info text-dark me-1">@cat.Name</span>
+                                                }
+                                            </div>
+
+                                            <div class="mb-2">
+                                                @foreach (var tag in plant.Tags)
+                                                {
+                                                    <span class="badge bg-secondary me-1">@tag.Name</span>
+                                                }
+                                            </div>
+
+                                            <div class="mb-2">
+                                                <span class="badge @(plant.IsActive ? "bg-success" : "bg-secondary")">
+                                                    @(plant.IsActive ? "Hoạt động" : "Không hoạt động")
+                                                </span>
+                                            </div>
+
+                                            @if (!string.IsNullOrWhiteSpace(plant.TooltipText))
+                                            {
+                                                <span data-bs-toggle="tooltip" title="@plant.TooltipText">
+                                                    <i class="fas fa-info-circle text-primary"></i>
+                                                </span>
+                                            }
+
+                                            <div class="mt-3">
+                                                <a href="Enduser/Plants/Details/@plant.PlantId"
+                                                    class="btn btn-outline-success">Xem chi
+                                                    tiết</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div class="text-center mt-4">
+                    <button id="nextGroupBtn" class="btn btn-success">Xem thêm cây trồng</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lịch sử tìm kiếm -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-success mb-4">Nhật ký tìm kiếm</h2>
+                @if (Model.RecentSearches?.Any() == true)
+                {
+                    <ul class="list-group">
+                        @foreach (var search in Model.RecentSearches)
+                        {
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>@search.Keyword</span>
+                                <small class="text-muted">@search.SearchedAt.ToString("dd/MM/yyyy HH:mm")</small>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted">Bạn chưa có lịch sử tìm kiếm nào.</p>
+                }
+            </div>
+        </section>
+
+        <!-- Cây yêu thích -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-success mb-4">Bộ sưu tập cây yêu thích</h2>
+                <div class="row">
+                    @if (Model.FavoritePlants?.Any() == true)
+                    {
+                        @foreach (var plant in Model.FavoritePlants)
+                        {
+                            var image = plant.PinfoPlantImages.FirstOrDefault();
+                            var src = image?.FileType == "url" ? image.FilePath : Url.Content(image?.FilePath ?? "");
+                            <div class="col-md-3 mb-4">
+                                <div class="card h-100">
+                                    <img src="@src" class="card-img-top" alt="@plant.CommonName" />
+                                    <div class="card-body">
+                                        <h5 class="card-title">@plant.CommonName</h5>
+                                        <a href="/Enduser/Plants/Details/@plant.PlantId" class="btn btn-sm btn-success">Xem chi
+                                            tiết</a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted">Bạn chưa thêm cây nào vào danh sách yêu thích.</p>
+                    }
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- CHAT BOT BUTTON (Floating) -->
+    <div id="chatbot-toggle" onclick="toggleChatbot()">
+        <svg width="30" height="30" viewBox="0 0 30 30">
+            <circle cx="15" cy="15" r="14" fill="#4F8DFD" /><text x="50%" y="57%" text-anchor="middle" fill="#fff"
+                font-size="17" font-family="Arial" dy=".3em">AI</text>
+        </svg>
+    </div>
+
+    <!-- CHAT BOT WINDOW -->
+    <div id="chatbot-box">
+        <div id="chatbot-header">
+            🌱 AI PlantBot
+            <span onclick="toggleChatbot()" style="float:right;cursor:pointer;">&times;</span>
+        </div>
+        <div id="chatbot-messages"></div>
+        <form id="chatbot-form" autocomplete="off">
+            <input id="chatbot-input" type="text" placeholder="Nhập câu hỏi..." autocomplete="off" />
+            <button type="submit">Gửi</button>
+        </form>
+    </div>
+
+    <!-- Toast thông báo -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+        <div id="enduserToast" class="toast align-items-center text-white bg-success border-0" role="alert"
+            aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="enduserToastMessage"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Đóng"></button>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+                tooltipTriggerList.map(el => new bootstrap.Tooltip(el));
+
+                const animatedEls = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .badge');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.2 });
+
+                animatedEls.forEach(el => observer.observe(el));
+
+                document.querySelectorAll('.btn').forEach(btn => {
+                    btn.addEventListener('click', function (e) {
+                        const rect = btn.getBoundingClientRect();
+                        btn.style.setProperty('--ripple-x', `${e.clientX - rect.left}px`);
+                        btn.style.setProperty('--ripple-y', `${e.clientY - rect.top}px`);
+                    });
+                });
+
+                // Gợi ý động có hình ảnh
+                const input = document.getElementById("searchInput");
+                const box = document.getElementById("suggestionBox");
+
+                input.addEventListener("input", function () {
+                    const keyword = this.value.toLowerCase();
+                    const items = box.querySelectorAll(".suggestion-item");
+                    box.style.display = keyword.length > 0 ? "block" : "none";
+
+                    items.forEach(item => {
+                        const text = item.innerText.toLowerCase();
+                        item.style.display = text.includes(keyword) ? "flex" : "none";
+                    });
+                });
+
+                window.selectSuggestion = function (name) {
+                    input.value = name;
+                    box.style.display = "none";
+                };
+
+                document.addEventListener("click", function (e) {
+                    if (!box.contains(e.target) && e.target !== input) {
+                        box.style.display = "none";
+                    }
+                });
+            });
+        </script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                let currentGroup = 0;
+                const groups = document.querySelectorAll(".plant-group");
+                const totalGroups = groups.length;
+
+                function showGroup(index) {
+                    groups.forEach((group, i) => {
+                        group.classList.remove("active");
+                        group.classList.add("d-none");
+                    });
+                    groups[index].classList.remove("d-none");
+                    groups[index].classList.add("active");
+                }
+
+                // Tự động chuyển nhóm
+                setInterval(() => {
+                    currentGroup = (currentGroup + 1) % totalGroups;
+                    showGroup(currentGroup);
+                }, 7000);
+
+                // Nút chuyển nhóm thủ công
+                document.getElementById("nextGroupBtn").addEventListener("click", () => {
+                    currentGroup = (currentGroup + 1) % totalGroups;
+                    showGroup(currentGroup);
+                });
+            });
+        </script>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('.suggestion-item').forEach(function (el) {
+                    el.addEventListener('click', async function (e) {
+                        e.preventDefault();
+
+                        const keyword = this.getAttribute('data-keyword');
+                        const url = this.getAttribute('href');
+
+                        console.log('Suggestion clicked!');
+                        console.log('Keyword:', keyword);
+                        console.log('Detail URL:', url);
+
+                        try {
+                            // Nếu dùng AntiForgeryToken, lấy ở đây
+                            const tokenElement = document.querySelector('input[name="__RequestVerificationToken"]');
+                            const token = tokenElement ? tokenElement.value : '';
+
+                            console.log('Sending AJAX POST to save search history...');
+                            const response = await fetch('/Enduser/Index?handler=SaveSearchHistory', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'RequestVerificationToken': token
+                                },
+                                body: JSON.stringify({ keyword: keyword })
+                            });
+
+                            if (response.ok) {
+                                const result = await response.json();
+                                console.log('Server response:', result);
+                                if (result.success) {
+                                    console.log('Search history saved successfully!');
+                                } else {
+                                    console.log('Search history save failed! Reason:', result.error);
+                                }
+                            } else {
+                                console.log('AJAX POST failed:', response.status);
+                            }
+                        } catch (error) {
+                            console.log('Error sending AJAX POST:', error);
+                        }
+
+                        console.log('Redirecting to detail page...');
+                        window.location.href = url;
+                    });
+                });
+            });
+        </script>
+
+        @* Chat bot *@
+
+        <script>
+            // Ẩn/hiện chat bot
+            function toggleChatbot() {
+                const box = document.getElementById('chatbot-box');
+                const toggle = document.getElementById('chatbot-toggle');
+                if (box.style.display === 'none' || box.style.display === '') {
+                    box.style.display = 'flex';
+                    toggle.style.display = 'none';
+                    setTimeout(() => {
+                        document.getElementById('chatbot-input').focus();
+                    }, 250);
+                } else {
+                    box.style.display = 'none';
+                    toggle.style.display = 'flex';
+                }
+            }
+
+            // Lưu lịch sử chat tại client
+            let messages = []; // [{role:'user'|'bot',text:'...'}]
+
+            function renderMessages() {
+                const msgBox = document.getElementById('chatbot-messages');
+                msgBox.innerHTML = '';
+                messages.forEach(msg => {
+                    const div = document.createElement('div');
+                    div.className = 'chat-msg';
+                    const bubble = document.createElement('div');
+                    bubble.className = msg.role === 'user' ? 'chat-user' : 'chat-bot';
+                    bubble.innerText = msg.text;
+                    div.appendChild(bubble);
+                    msgBox.appendChild(div);
+                });
+                msgBox.scrollTop = msgBox.scrollHeight;
+            }
+
+            document.getElementById('chatbot-form').addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const input = document.getElementById('chatbot-input');
+                const text = input.value.trim();
+                if (!text) return;
+                messages.push({ role: 'user', text });
+                renderMessages();
+                input.value = '';
+                messages.push({ role: 'bot', text: 'Đang trả lời...' });
+                renderMessages();
+                try {
+                    console.log("Gửi AJAX đến /Enduser/AI/AiChat với question:", text);
+                    const resp = await fetch('/Enduser/AI/AiChat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ question: text, history: messages.filter(m => m.role !== 'bot').map(m => ({ role: m.role, text: m.text })) })
+                    });
+                    console.log("Trạng thái response:", resp.status);
+                    const respText = await resp.text();
+                    console.log("Raw response:", respText);
+                    let data = {};
+                    try {
+                        data = JSON.parse(respText);
+                    } catch (err) {
+                        console.error("Lỗi parse JSON:", err, respText);
+                        messages[messages.length - 1] = { role: 'bot', text: 'Lỗi server hoặc đường dẫn không đúng!' };
+                        renderMessages();
+                        return;
+                    }
+                    messages[messages.length - 1] = { role: 'bot', text: data.answer };
+                    renderMessages();
+                } catch (err) {
+                    console.error("Lỗi gửi AJAX:", err);
+                    messages[messages.length - 1] = { role: 'bot', text: 'Lỗi không gửi được request đến server!' };
+                    renderMessages();
+                }
+            });
+        </script>
+    }
+
+</body>
+
+</html>

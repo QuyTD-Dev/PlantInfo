@@ -1,0 +1,179 @@
+@* @page
+@model PlantInfo.Pages.Enduser.Categories.IndexModel
+@{
+    ViewData["Title"] = "Danh mục cây trồng";
+}
+<link rel="stylesheet" href="~/css/enduser-categories.css" />
+
+<div class="container py-5">
+    <h2 class="text-center text-success mb-4">Danh mục cây trồng</h2>
+
+    <!-- Thanh tìm kiếm có gợi ý -->
+    <form method="get" class="row g-3 mb-4" id="categorySearchForm">
+        <div class="col-md-10">
+            <input type="text" name="keyword" class="form-control" id="categorySearchInput"
+                   placeholder="Tìm danh mục..." autocomplete="off" value="@Model.Keyword" />
+            <ul class="list-group position-absolute" id="searchSuggestions" style="z-index: 2; display: none; max-height: 200px; overflow-y: auto;"></ul>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-success">Tìm kiếm</button>
+        </div>
+    </form>
+
+    <!-- Container cho partial AJAX -->
+    <div id="categoryListContainer">
+        @await Html.PartialAsync("_CategoryListPartial", Model)
+    </div>
+</div>
+
+@section Scripts {
+<script>
+$(document).on('click', '.category-page-link', function (e) {
+    e.preventDefault();
+    const url = $(this).attr('href');
+    $.get('/Enduser/Categories?handler=CategoryListPartial&' + url.split('?')[1], function (html) {
+        $('#categoryListContainer').html(html);
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu trang!');
+    });
+});
+
+// AJAX search
+$('#categorySearchForm').on('submit', function(e) {
+    e.preventDefault();
+    const query = $(this).serialize();
+    $.get('/Enduser/Categories?handler=CategoryListPartial&' + query, function (html) {
+        $('#categoryListContainer').html(html);
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu!');
+    });
+});
+
+// Autocomplete gợi ý
+$('#categorySearchInput').on('input', function () {
+    const val = $(this).val();
+    if (val.length < 1) {
+        $('#searchSuggestions').hide();
+        return;
+    }
+    $.get('/Enduser/Categories?handler=Suggestions&query=' + encodeURIComponent(val), function (data) {
+        const list = $('#searchSuggestions');
+        list.empty();
+        if (data.length === 0) {
+            list.hide();
+            return;
+        }
+        data.forEach(function (item) {
+            list.append('<li class="list-group-item suggestion-item" style="cursor:pointer;">' + item + '</li>');
+        });
+        list.show();
+    });
+});
+$(document).on('click', '.suggestion-item', function () {
+    $('#categorySearchInput').val($(this).text());
+    $('#searchSuggestions').hide();
+});
+$(document).click(function (e) {
+    if (!$(e.target).closest('#categorySearchInput').length) {
+        $('#searchSuggestions').hide();
+    }
+});
+</script>
+} *@
+
+
+@page
+@model PlantInfo.Pages.Enduser.Categories.IndexModel
+@{
+    ViewData["Title"] = "Danh mục cây trồng";
+}
+
+
+<link rel="stylesheet" href="~/css/enduser-style.css" />
+<link rel="stylesheet" href="~/css/enduser-categories.css">
+@* Thêm Google Fonts và Font Awesome (cho icon) *@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+<div class="container py-5">
+    <h1 class="page-header">Danh mục cây trồng</h1>
+
+    <!-- Áp dụng lại wrapper cho thanh tìm kiếm -->
+    <div class="search-bar-wrapper">
+        <form method="get" class="row g-3 align-items-center" id="categorySearchForm">
+            <div class="col-md-10 position-relative">
+                <input type="text" name="keyword" class="form-control" id="categorySearchInput"
+                       placeholder="Tìm kiếm danh mục cây trồng..." autocomplete="off" value="@Model.Keyword" />
+                <ul class="list-group position-absolute w-100" id="searchSuggestions" 
+                    style="z-index: 1000; display: none; max-height: 250px; overflow-y: auto;"></ul>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Container cho partial AJAX -->
+    <div id="categoryListContainer">
+        @await Html.PartialAsync("_CategoryListPartial", Model)
+    </div>
+</div>
+
+@section Scripts {
+@* Giữ nguyên phần Scripts của bạn, có thể thêm một vài cải tiến nhỏ *@
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).on('click', '.category-page-link', function (e) {
+    e.preventDefault();
+    const url = $(this).attr('href');
+    $.get('/Enduser/Categories?handler=CategoryListPartial&' + url.split('?')[1], function (html) {
+        $('#categoryListContainer').html(html);
+        $('html, body').animate({ scrollTop: $('#categoryListContainer').offset().top - 20 }, 'smooth');
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu trang!');
+    });
+});
+
+$('#categorySearchForm').on('submit', function(e) {
+    e.preventDefault();
+    const query = $(this).serialize();
+    $.get('/Enduser/Categories?handler=CategoryListPartial&' + query, function (html) {
+        $('#categoryListContainer').html(html);
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu!');
+    });
+});
+
+$('#categorySearchInput').on('input', function () {
+    const val = $(this).val();
+    if (val.length < 1) {
+        $('#searchSuggestions').hide();
+        return;
+    }
+    $.get('/Enduser/Categories?handler=Suggestions&query=' + encodeURIComponent(val), function (data) {
+        const list = $('#searchSuggestions');
+        list.empty();
+        if (data.length === 0) {
+            list.hide();
+            return;
+        }
+        data.forEach(function (item) {
+            list.append('<li class="list-group-item suggestion-item" style="cursor:pointer;">' + item + '</li>');
+        });
+        list.show();
+    });
+});
+$(document).on('click', '.suggestion-item', function () {
+    $('#categorySearchInput').val($(this).text());
+    $('#searchSuggestions').hide();
+    $('#categorySearchForm').submit(); // Tự động tìm kiếm khi chọn gợi ý
+});
+$(document).click(function (e) {
+    if (!$(e.target).closest('.search-bar-wrapper').length) {
+        $('#searchSuggestions').hide();
+    }
+});
+</script>
+}

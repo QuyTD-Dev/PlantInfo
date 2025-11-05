@@ -1,0 +1,197 @@
+@page
+@model PlantInfo.Pages.Admin.AuditLogs.AuditLogModel
+@{
+    ViewData["Title"] = "Audit Log";
+    Layout = "_AdminLayout";
+}
+
+<link rel="stylesheet" href="/css/admin-audit-log.css">
+<script src="https://cdn.jsdelivr.net/npm/@@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@eonasdan/tempus-dominus/dist/css/tempus-dominus.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/@@eonasdan/tempus-dominus/dist/js/tempus-dominus.min.js"></script>
+
+<h4 class="mb-3"><i class="bi bi-clipboard-data"></i> Audit Log Viewer</h4>
+
+<div class="row mb-3">
+    <div class="col-md-5">
+        <label class="form-label">Từ ngày</label>
+        <div class="input-group" id="fromDatePicker">
+            <input type="text" id="fromDate" name="fromDate" class="form-control" autocomplete="off" />
+            <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <label class="form-label">Đến ngày</label>
+        <div class="input-group" id="toDatePicker">
+            <input type="text" id="toDate" name="toDate" class="form-control" autocomplete="off" />
+            <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+        </div>
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button id="deleteLogBtn" class="btn btn-danger w-100">
+            <i class="bi bi-trash"></i> Xóa log
+        </button>
+    </div>
+</div>
+
+<!-- Vùng chứa bảng log -->
+<div id="audit-log-container">
+    <partial name="_AuditLogTablePartial" model="Model" />
+</div>
+
+<!-- Modal hiển thị JSON -->
+<div class="modal fade" id="jsonModal" tabindex="-1" aria-labelledby="jsonModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="jsonModalLabel">Chi tiết thay đổi</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div id="jsonModalContent" class="json-container"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="copyJsonBtn" class="btn btn-outline-secondary">
+                    <i class="fas fa-copy"></i> Sao chép
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Hiển thị JSON trong modal
+            $(document).on('click', '.view-json-btn', function () {
+                const rawJson = $(this).attr('data-json');
+                try {
+                    let parsed = JSON.parse(rawJson);
+                    if (typeof parsed === 'string') parsed = JSON.parse(parsed);
+                    const formatted = JSON.stringify(parsed, null, 2);
+                    $('#jsonModalContent').html('<pre class="bg-light p-3 rounded border">' + formatted + '</pre>');
+                } catch (err) {
+                    $('#jsonModalContent').html('<pre class="text-danger">Dữ liệu không hợp lệ</pre>');
+                }
+            });
+
+            // Sao chép JSON
+            $('#copyJsonBtn').on('click', function () {
+                const text = $('#jsonModalContent').text();
+                navigator.clipboard.writeText(text).then(() => {
+                    // Có thể thêm thông báo/toast ở đây
+                });
+            });
+            // AJAX phân trang
+            $(document).on('click', '.audit-page-link', function (e) {
+                e.preventDefault();
+                const url = $(this).attr('href');
+                console.log('[Audit Paging] Clicked link:', url); // Dòng này sẽ ghi ra console
+                $.get('/Admin/AuditLogs/AuditLog?handler=TablePartial&' + url.split('?')[1], function (data) {
+                    $('#audit-log-container').html(data);
+                    console.log('[Audit Paging] Loaded page data'); // Ghi tiếp khi load xong
+                }).fail(function (xhr) {
+                    alert('Không thể tải dữ liệu trang!');
+                    console.error('[Audit Paging] AJAX load failed:', xhr);
+                });
+            });
+            // Tìm kiếm AJAX
+            $('#auditSearchForm').on('submit', function (e) {
+                e.preventDefault();
+                const query = $(this).serialize();
+                $.get('/Admin/AuditLogs/AuditLog?handler=TablePartial&' + query, function (data) {
+                    $('#audit-log-container').html(data);
+                });
+            });
+
+            // Autocomplete gợi ý
+            $('#auditSearchInput').on('input', function () {
+                const val = $(this).val();
+                if (val.length < 1) {
+                    $('#searchSuggestions').hide();
+                    return;
+                }
+                $.get('/Admin/AuditLogs/AuditLog?handler=Suggestions&query=' + encodeURIComponent(val), function (data) {
+                    const list = $('#searchSuggestions');
+                    list.empty();
+                    if (data.length === 0) {
+                        list.hide();
+                        return;
+                    }
+                    data.forEach(function (item) {
+                        list.append('<li class="list-group-item suggestion-item" style="cursor:pointer;">' + item + '</li>');
+                    });
+                    list.show();
+                });
+            });
+            $(document).on('click', '.suggestion-item', function () {
+                $('#auditSearchInput').val($(this).text());
+                $('#searchSuggestions').hide();
+            });
+            $(document).click(function (e) {
+                if (!$(e.target).closest('#auditSearchInput').length) {
+                    $('#searchSuggestions').hide();
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Khởi tạo và lưu lại instance
+            window.fromDatePicker = new tempusDominus.TempusDominus(document.getElementById('fromDatePicker'), {
+                display: { components: { decades: false, year: true, month: true, date: true, hours: false, minutes: false, seconds: false } },
+                container: document.getElementById('fromDatePicker')
+            });
+            window.toDatePicker = new tempusDominus.TempusDominus(document.getElementById('toDatePicker'), {
+                display: { components: { decades: false, year: true, month: true, date: true, hours: false, minutes: false, seconds: false } },
+                container: document.getElementById('toDatePicker')
+            });
+        });
+
+        $('#deleteLogBtn').on('click', function () {
+            const fromDate = $('#fromDate').val();
+            const toDate = $('#toDate').val();
+
+            if (!fromDate || !toDate) {
+                alert('Vui lòng chọn đầy đủ khoảng thời gian!');
+                return;
+            }
+
+            if (!confirm('Bạn chắc chắn muốn xóa các bản ghi log trong khoảng thời gian này?')) return;
+
+            $.ajax({
+                url: '/Admin/AuditLogs/AuditLog?handler=DeleteRange',
+                type: 'POST',
+                data: { fromDate, toDate },
+                success: function (result) {
+                    alert(result.message || 'Xóa thành công!');
+                    // Có thể reload lại bảng log nếu muốn
+                    location.reload();
+                },
+                error: function (xhr) {
+                    alert('Lỗi khi xóa log: ' + xhr.responseText);
+                }
+            });
+        });
+
+            @* $('#deleteLogBtn').on('click', function () {
+                const fromDateObj = window.fromDatePicker.dates.lastPicked;
+                const toDateObj = window.toDatePicker.dates.lastPicked;
+                if (!fromDateObj || !toDateObj) {
+                    alert('Vui lòng chọn đầy đủ khoảng thời gian!');
+                    return;
+                }
+                const fromDate = fromDateObj.toISOString().slice(0, 10);
+                const toDate = toDateObj.toISOString().slice(0, 10);
+                $.ajax({
+                    url: '/Admin/AuditLogs/AuditLog?handler=DeleteRange',
+                    type: 'POST',
+                    data: { fromDate, toDate },
+                    success: function (result) { alert(result.message || 'Xóa thành công!'); location.reload(); },
+                    error: function (xhr) { alert('Lỗi khi xóa log: ' + xhr.responseText); }
+                });
+            }); *@
+
+    </script>
+}

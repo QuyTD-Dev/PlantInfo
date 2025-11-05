@@ -1,0 +1,88 @@
+@page
+@model PlantInfo.Pages.Admin.Account.ProfileModel
+@{
+    ViewData["Title"] = "Thông tin hồ sơ";
+    Layout = "_AdminLayout";
+}
+
+<link href="~/css/profile.css" rel="stylesheet" />
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-6">
+            <h2 class="mb-4"><i class="fas fa-user-circle me-2"></i>Thông tin hồ sơ</h2>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <p><strong>Email:</strong> @Model.CurrentUser.Email</p>
+                    <p><strong>Tên đăng nhập:</strong> @Model.CurrentUser.UserName</p>
+                    <p><strong>Vai trò:</strong> @string.Join(", ", Model.Roles)</p>
+                    <p><strong>Ngày tạo:</strong> @Model.CurrentUser.CreatedAt.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <h4 class="mb-3"><i class="fas fa-key me-2"></i>Đổi mật khẩu</h4>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form id="changePasswordForm">
+                        <div class="mb-3">
+                            <label for="currentPassword" class="form-label">Mật khẩu hiện tại</label>
+                            <input type="password" name="CurrentPassword" id="currentPassword" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">Mật khẩu mới</label>
+                            <input type="password" name="NewPassword" id="newPassword" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Xác nhận mật khẩu</label>
+                            <input type="password" name="ConfirmPassword" id="confirmPassword" class="form-control" />
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-bs-toggle="tooltip" title="Lưu mật khẩu mới">
+                            <i class="fas fa-save me-1"></i> Cập nhật mật khẩu
+                        </button>
+                    </form>
+
+                    <div id="resultMessage" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tooltip
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (el) {
+                new bootstrap.Tooltip(el);
+            });
+
+            // AJAX đổi mật khẩu
+            $('#changePasswordForm').on('submit', function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: '@Url.Page("Profile", "ChangePassword")',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function () {
+                        $('#resultMessage').html('<div class="alert alert-success">Mật khẩu đã được cập nhật!</div>');
+                        $('#changePasswordForm')[0].reset();
+                    },
+                    error: function (xhr) {
+                        let errors = xhr.responseJSON || ["Có lỗi xảy ra. Vui lòng thử lại."];
+                        let html = '<div class="alert alert-danger"><ul>';
+                        errors.forEach(function (err) {
+                            html += `<li>${err}</li>`;
+                        });
+                        html += '</ul></div>';
+                        $('#resultMessage').html(html);
+                    }
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,138 @@
+@model PlantInfo.Pages.Admin.Plants.IndexModel
+<link rel="stylesheet" href="/css/admin-table.css">
+<!-- Results Table -->
+<div class="table-responsive shadow-sm rounded">
+    <table class="table table-bordered table-hover align-middle plants-table">
+        <thead class="table-light">
+            <tr>
+                <th class="text-center">Scientific Name</th>
+                <th class="text-center">Common Name</th>
+                @* <th>Family</th> *@
+                @* <th>Genus</th> *@
+                <th class="text-center">Categories</th>
+                <th class="text-center">Tags</th>
+                <th class="text-center">Image</th>
+                <th class="text-center">Status</th>
+                <th data-bs-toggle="tooltip" title="Tooltip text from DB" class="text-center">Info</th>
+                <th style="width: 150px; " class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Plants.Any())
+            {
+                foreach (Models.PinfoPlant plant in Model.Plants)
+                {
+                    <tr>
+                        <td>@plant.ScientificName</td>
+                        <td>@plant.CommonName</td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-1 justify-content-center">
+                                @if (plant.Categories != null && plant.Categories.Any())
+                                {
+                                    foreach (var cat in plant.Categories)
+                                    {
+                                        <span class="badge bg-info text-dark">@cat.Name</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted">None</span>
+                                }
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-1 justify-content-center">
+                                @if (plant.Tags != null && plant.Tags.Any())
+                                {
+                                    foreach (var tag in plant.Tags)
+                                    {
+                                        <span class="badge bg-info text-dark">@tag.Name</span>
+
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted">None</span>
+                                }
+                            </div>
+                        </td>
+                        <td style="width: 250px;">
+                            @if (plant.PinfoPlantImages != null && plant.PinfoPlantImages.Any())
+                            {
+                                var image = plant.PinfoPlantImages.First();
+                                var src = image.FileType == "url"
+                                ? image.FilePath // ảnh từ URL
+                                : Url.Content(image.FilePath); // ảnh từ file upload
+
+                                <img src="@src" alt="Plant Image" class="img-thumbnail" style="width: 250px; height: 180px;" />
+                            }
+                            else
+                            {
+                                <span class="text-muted">No image</span>
+                            }
+                        </td>
+
+
+                        <td class="text-center">
+                            @if (plant.IsActive)
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Inactive</span>
+                            }
+                        </td>
+                        <td class="text-center">
+                            @if (!string.IsNullOrWhiteSpace(plant.TooltipText))
+                            {
+
+                                <span data-bs-toggle="tooltip" title="@plant.TooltipText">
+                                    <i class="fas fa-info-circle text-primary"></i></span>
+                            }
+                        </td>
+                        <td class="d-flex flex-column">
+                            <a asp-page="Edit" asp-route-id="@plant.PlantId" class="btn btn-outline-primary mb-4 mt-4">
+                                <i class="fas fa-pen"></i>
+                                Edit
+                            </a>
+                            <a asp-page="Details" asp-route-id="@plant.PlantId" class="btn btn-outline-success mb-4">
+                                <i class="fas fa-eye"></i>
+                                View
+                            </a>
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@plant.PlantId"
+                                class="d-inline delete-form">
+                                <button type="submit" class="btn btn-outline-danger mb-4" style="width: 100%;">
+                                    <i class="fas fa-trash"></i>
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center text-muted">No plants found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- AJAX Pagination -->
+    <nav>
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                    <a class="page-link page-ajax-link"
+                        href="?CurrentPage=@i&scientificName=@Model.ScientificName&commonName=@Model.CommonName&family=@Model.Family&growthTypeId=@Model.GrowthTypeId&isActive=@Model.IsActive"
+                        data-page="@i">
+                        @i
+                    </a>
+                </li>
+            }
+        </ul>
+    </nav>
+</div>

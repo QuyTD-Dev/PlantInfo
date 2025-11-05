@@ -1,0 +1,75 @@
+:root {
+    --admin-primary-color: #0d6efd; /* Màu xanh dương chủ đạo */
+    --admin-primary-hover: #0b5ed7;
+}
+
+.admin-card {
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.admin-card-header {
+    background-color: var(--admin-primary-color);
+    color: white;
+    padding: 1rem 1.5rem;
+}
+
+.admin-card-header h2 {
+    margin-bottom: 0;
+    font-size: 1.5rem;
+}
+
+.admin-card-body {
+    padding: 1.5rem;
+}
+
+.filter-section {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #dee2e6;
+}
+
+.table thead {
+    background-color: #e9ecef;
+    font-weight: 600;
+}
+
+.table .badge {
+    font-size: 0.8em;
+    padding: 0.4em 0.7em;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--admin-primary-color);
+    border-color: var(--admin-primary-color);
+}
+
+.pagination .page-link {
+    color: var(--admin-primary-color);
+}
+
+.pagination .page-link:hover {
+    color: var(--admin-primary-hover);
+}
+
+#user-list-container {
+    position: relative;
+    min-height: 200px;
+}
+
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.7);
+    display: none; /* Ẩn mặc định, chỉ hiện khi gọi AJAX */
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}

@@ -1,0 +1,97 @@
+/* === BỔ SUNG: BẢNG MÀU CẢNH BÁO === */
+:root {
+    --warning-red: #D32F2F; /* Đỏ đậm, nghiêm túc */
+    --light-warning-bg: #FFEBEE; /* Nền đỏ rất nhạt */
+}
+
+/* === BỔ SUNG: THEME CẢNH BÁO CHO CÁC THÀNH PHẦN CHUNG === */
+/* Áp dụng cho tiêu đề trang */
+.page-header.theme-warning {
+    color: var(--warning-red);
+}
+
+/* Áp dụng cho thanh tìm kiếm */
+.search-bar-wrapper.theme-warning .btn-primary {
+    background-color: var(--warning-red);
+    border-color: var(--warning-red);
+}
+
+.search-bar-wrapper.theme-warning .btn-primary:hover {
+    background-color: #C62828; /* Đỏ đậm hơn khi hover */
+    border-color: #C62828;
+}
+
+.search-bar-wrapper.theme-warning .form-control:focus {
+    border-color: var(--warning-red);
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.2);
+}
+
+/* Áp dụng cho phân trang */
+.pagination.theme-warning .page-item .page-link {
+    color: var(--warning-red);
+}
+
+.pagination.theme-warning .page-item.active .page-link {
+    background-color: var(--warning-red);
+    color: white;
+    box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+}
+
+.pagination.theme-warning .page-item .page-link:hover {
+    background-color: var(--light-warning-bg);
+}
+
+.pagination.theme-warning .page-item.active .page-link:hover {
+    background-color: #C62828;
+}
+
+/* === THIẾT KẾ THẺ BỆNH CÂY (TRANG DISEASES) === */
+.disease-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease-in-out;
+    border-top: 4px solid var(--warning-red); /* Viền trên màu đỏ để cảnh báo */
+    padding: 1.5rem;
+}
+
+.disease-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Icon cho thẻ bệnh */
+.disease-card-icon {
+    font-size: 2rem;
+    color: var(--warning-red);
+    margin-bottom: 1rem;
+    display: block; /* Để margin-bottom có hiệu lực */
+}
+
+.disease-card .card-title {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    color: var(--dark-text); /* Dùng màu chữ chính cho dễ đọc */
+    margin-bottom: 0.5rem;
+}
+
+.disease-card .card-text {
+    color: var(--light-text);
+    margin-bottom: 1.5rem;
+    min-height: 48px;
+}
+
+/* Nút bấm trong thẻ bệnh */
+.disease-card .btn-outline-danger {
+    border-color: var(--warning-red);
+    color: var(--warning-red);
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.disease-card .btn-outline-danger:hover {
+    background-color: var(--warning-red);
+    color: white;
+}

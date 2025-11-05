@@ -1,0 +1,76 @@
+@* @model PlantInfo.Pages.Enduser.Care.IndexModel
+
+<div class="row">
+    @foreach (var plant in Model.Plants)
+    {
+        var image = plant.PinfoPlantImages.FirstOrDefault();
+        var src = image?.FileType == "url" ? image.FilePath : Url.Content(image?.FilePath ?? "");
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="@src" class="card-img-top" alt="@plant.CommonName" style="height: 200px; object-fit: cover;" />
+                <div class="card-body">
+                    <h5 class="card-title">@plant.ScientificName</h5>
+                    <p class="card-text text-muted">@plant.CommonName</p>
+                    <a href="/Enduser/Care/Details/@plant.PlantId" class="btn btn-outline-success">Xem hướng dẫn chăm sóc</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<nav aria-label="Care pagination">
+    <ul class="pagination justify-content-center">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                <a class="page-link care-page-link"
+                   href="?keyword=@Model.Keyword&CurrentPage=@i"
+                   data-page="@i">
+                    @i
+                </a>
+            </li>
+        }
+    </ul>
+</nav> *@
+
+@model PlantInfo.Pages.Enduser.Care.IndexModel
+
+<div class="row">
+    @foreach (var plant in Model.Plants)
+    {
+        var image = plant.PinfoPlantImages.FirstOrDefault();
+        var src = image?.FileType == "url" ? image.FilePath : Url.Content(image?.FilePath ?? "/images/placeholder.png"); // Thêm ảnh dự phòng
+
+        <div class="col-lg-4 col-md-6 mb-4">
+            @* Sử dụng lớp .plant-card mới *@
+            <div class="card h-100 plant-card">
+                <img src="@src" class="card-img-top" alt="@plant.CommonName" />
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">@plant.ScientificName</h5>
+                    <p class="card-text">@plant.CommonName</p>
+                    @* Sử dụng lớp .btn-outline-primary mới và mt-auto để đẩy nút xuống dưới *@
+                    <a href="/Enduser/Care/Details/@plant.PlantId" class="btn btn-outline-primary mt-auto align-self-start">Xem chi tiết</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Care pagination" class="mt-4">
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                    <a class="page-link care-page-link"
+                       href="?keyword=@Model.Keyword&CurrentPage=@i"
+                       data-page="@i">
+                        @i
+                    </a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

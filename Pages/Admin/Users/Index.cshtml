@@ -1,0 +1,237 @@
+@* @page
+@model PlantInfo.Pages.Admin.Users.IndexModel
+@{
+    ViewData["Title"] = "Quản lý tài khoản Admin";
+    Layout = "_AdminLayout";
+}
+
+<h2 class="mb-4"><i class="fas fa-users-cog me-2"></i>Quản lý tài khoản Admin</h2>
+
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-3">
+        <label for="SelectedRole" class="form-label">Lọc theo vai trò:</label>
+        <select asp-for="SelectedRole" asp-items="Model.RoleOptions" class="form-select">
+            <option value="">-- Tất cả --</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="SelectedStatus" class="form-label">Lọc theo trạng thái:</label>
+        <select asp-for="SelectedStatus" class="form-select">
+            <option value="">-- Tất cả --</option>
+            <option value="active">Hoạt động</option>
+            <option value="locked">Bị khóa</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label for="SearchEmail" class="form-label">Tìm theo email:</label>
+        <input asp-for="SearchEmail" class="form-control" placeholder="Nhập email..." />
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-outline-primary w-100">
+            <i class="fas fa-filter me-1"></i> Lọc
+        </button>
+    </div>
+</form>
+
+<a asp-page="Create" class="btn btn-success mb-3">
+    <i class="fas fa-user-plus me-1"></i> Tạo tài khoản mới
+</a>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Email</th>
+            <th>Vai trò</th>
+            <th>Ngày tạo</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.AdminUsers)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@string.Join(", ", user.Roles)</td>
+                <td>@user.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>
+                    @if (user.LockoutEnd != null && user.LockoutEnd > DateTime.UtcNow)
+                    {
+                        <span class="text-danger">Bị khóa</span>
+                    }
+                    else
+                    {
+                        <span class="text-success">Hoạt động</span>
+                    }
+                </td>
+                <td>
+                    <form method="post" asp-page-handler="ToggleLock" asp-route-email="@user.Email" onsubmit="return confirm('Bạn có chắc muốn khóa/mở khóa tài khoản này?')" class="d-inline">
+                        <button type="submit" class="btn btn-sm @(user.LockoutEnd > DateTime.UtcNow ? "btn-success" : "btn-danger")">
+                            <i class="fas @(user.LockoutEnd > DateTime.UtcNow ? "fa-unlock" : "fa-lock") me-1"></i>
+                            @(user.LockoutEnd > DateTime.UtcNow ? "Mở khóa" : "Khóa")
+                        </button>
+                    </form>
+
+                    <form method="post" asp-page-handler="ResetPassword" asp-route-email="@user.Email" onsubmit="return confirm('Bạn có chắc muốn đặt lại mật khẩu?')" class="d-inline ms-2">
+                        <button type="submit" class="btn btn-sm btn-warning">
+                            <i class="fas fa-key me-1"></i> Đổi mật khẩu
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.AdminUsers.Any())
+{
+    <div class="alert alert-warning">Không tìm thấy tài khoản phù hợp.</div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success mt-3">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger mt-3">@TempData["Error"]</div>
+} *@
+
+@page
+@model PlantInfo.Pages.Admin.Users.IndexModel
+@{
+    ViewData["Title"] = "Quản lý tài khoản Admin";
+    Layout = "_AdminLayout";
+}
+
+<link rel="stylesheet" href="/css/admin-user-management.css" />
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h2><i class="fas fa-users-cog me-2"></i>Quản lý tài khoản Admin</h2>
+    </div>
+    <div class="admin-card-body">
+        <div class="filter-section">
+            <form id="filter-form" class="row g-3 align-items-end">
+                @Html.AntiForgeryToken()
+                <div class="col-md-3">
+                    <label for="SelectedRole" class="form-label fw-bold">Vai trò:</label>
+                    <select id="SelectedRole" name="SelectedRole" asp-items="Model.RoleOptions" class="form-select">
+                        <option value="">-- Tất cả --</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="SelectedStatus" class="form-label fw-bold">Trạng thái:</label>
+                    <select id="SelectedStatus" name="SelectedStatus" class="form-select">
+                        <option value="">-- Tất cả --</option>
+                        <option value="active">Hoạt động</option>
+                        <option value="locked">Bị khóa</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="SearchEmail" class="form-label fw-bold">Email:</label>
+                    <input id="SearchEmail" name="SearchEmail" class="form-control" placeholder="Nhập email..." />
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-filter me-1"></i> Lọc
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <a asp-page="Create" class="btn btn-success mb-3">
+            <i class="fas fa-user-plus me-1"></i> Tạo tài khoản mới
+        </a>
+
+        <div id="user-list-container">
+            <div class="loading-overlay">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            @await Html.PartialAsync("_UserListPartial", Model)
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        var currentPage = 1;
+
+        function loadUsersPage(page) {
+            currentPage = page;
+            var filterData = $('#filter-form').serialize() + "&currentPage=" + page;
+
+            $.ajax({
+                url: "@Url.Page("Index")",
+                type: "get",
+                data: filterData,
+                beforeSend: function () {
+                    $('#user-list-container .loading-overlay').css('display', 'flex');
+                },
+                success: function (partialHtml) {
+                    $('#user-list-container').html(partialHtml).prepend(`
+                            <div class="loading-overlay">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>`);
+                },
+                error: function () {
+                    alert("Lỗi khi tải dữ liệu. Vui lòng thử lại.");
+                },
+                complete: function () {
+                    $('#user-list-container .loading-overlay').css('display', 'none');
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            $('#filter-form').on('submit', function (e) {
+                e.preventDefault();
+                loadUsersPage(1);
+            });
+
+            $('#user-list-container').on('submit', '.user-action-form', function (e) {
+                e.preventDefault();
+                var form = $(this);
+                var actionTitle = form.find('button[type="submit"]').attr('title');
+
+                if (!confirm(`Bạn có chắc muốn ${actionTitle.toLowerCase()} tài khoản này?`)) {
+                    return;
+                }
+
+                $.ajax({
+                    url: form.attr('action'),
+                    type: form.attr('method'),
+                    data: form.serialize(),
+                    headers: {
+                        'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function (response) {
+                        showAlert(response.message, response.success ? 'success' : 'danger');
+                        if (response.success) {
+                            loadUsersPage(currentPage);
+                        }
+                    },
+                    error: function () {
+                        showAlert('Đã xảy ra lỗi. Vui lòng thử lại.', 'danger');
+                    }
+                });
+            });
+        });
+
+        function showAlert(message, type = 'success') {
+            const alertPlaceholder = $('#user-list-container #alert-placeholder');
+            if (!alertPlaceholder.length) return;
+            const alertHtml = `
+                    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>`;
+            alertPlaceholder.html(alertHtml);
+        }
+    </script>
+}

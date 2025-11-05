@@ -1,0 +1,56 @@
+/* === THIẾT KẾ THẺ PHÂN LOẠI KHOA HỌC (TRANG TAXONOMY) === */
+.taxonomy-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease-in-out;
+    padding: 1.5rem;
+    border-top: 4px solid var(--accent-green); /* Điểm nhấn màu ở trên cùng */
+}
+
+.taxonomy-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Icon cho thẻ */
+.taxonomy-card-icon {
+    font-size: 2rem;
+    color: var(--accent-green);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.taxonomy-card .card-title {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    color: var(--dark-text);
+    margin-bottom: 1rem;
+}
+
+/* Khu vực hiển thị thông tin chi tiết (Chi, Lớp) */
+.taxonomy-details {
+    text-align: left; /* Căn trái cho dễ đọc */
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.taxonomy-details p {
+    margin-bottom: 0.5rem;
+    color: var(--light-text);
+}
+
+.taxonomy-details .detail-label {
+    font-weight: 600;
+    color: var(--dark-text);
+    min-width: 50px; /* Giữ cho các nhãn thẳng hàng */
+    display: inline-block;
+}
+
+/* Đường kẻ ngang phân cách */
+.taxonomy-card hr {
+    border-color: var(--border-color);
+    margin-top: auto; /* Đẩy đường kẻ và nút xuống dưới cùng */
+    margin-bottom: 1.5rem;
+}

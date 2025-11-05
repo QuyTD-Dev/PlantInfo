@@ -1,0 +1,36 @@
+@* @page
+@model PlantInfo.Pages.Enduser.AiChatModel
+
+<div class="card mb-4">
+    <div class="card-header">Hỏi đáp AI Gemini về cây trồng</div>
+    <div class="card-body">
+        <form method="post">
+            <input type="text" asp-for="Question" class="form-control mb-2" placeholder="Nhập câu hỏi về cây trồng..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Gửi Gemini</button>
+        </form>
+        @if (!string.IsNullOrEmpty(Model.Answer))
+        {
+            <div class="mt-3 alert alert-success"><strong>Gemini trả lời:</strong> @Model.Answer</div>
+        }
+    </div>
+</div> *@
+
+@* @page
+@model PlantInfo.Pages.Enduser.AiChatModel
+
+<div class="card mb-4">
+    <div class="card-header">Hỏi đáp AI Gemini về cây trồng</div>
+    <div class="card-body">
+        <form method="post">
+            <input type="text" asp-for="Question" class="form-control mb-2" placeholder="Nhập câu hỏi về cây trồng..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Gửi Gemini</button>
+        </form>
+        @if (!string.IsNullOrEmpty(Model.Answer))
+        {
+            <div class="mt-3 alert alert-success"><strong>Gemini trả lời:</strong> @Model.Answer</div>
+        }
+    </div>
+</div> *@
+
+@page "/Enduser/AI/AiChat"
+@model PlantInfo.Pages.Enduser.AI.AiChatModel

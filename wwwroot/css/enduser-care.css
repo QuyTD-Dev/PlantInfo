@@ -1,0 +1,36 @@
+/* === THIẾT KẾ THẺ CÂY TRỒNG (TRANG CARE) === */
+.plant-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease-in-out;
+    overflow: hidden;
+}
+
+.plant-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.plant-card .card-img-top {
+    height: 220px;
+    object-fit: cover;
+}
+
+.plant-card .card-body {
+    padding: 1.5rem;
+}
+
+.plant-card .card-title {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    color: var(--dark-text);
+    margin-bottom: 0.25rem;
+}
+
+.plant-card .card-text {
+    color: var(--light-text);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}

@@ -1,0 +1,202 @@
+/*
+ * =========================================
+ * PlantInfo EndUser Layout - v2.0
+ * Nền tảng giao diện cho khu vực người dùng
+ * =========================================
+ */
+
+/* === NỀN TẢNG THIẾT KẾ: FONT & BIẾN MÀU === */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap');
+
+:root {
+    /* Bảng màu */
+    --primary-green: #A8D8B9;
+    --accent-green: #4CAF50;
+    --dark-text: #333745;
+    --light-text: #6c757d;
+    --light-bg: #F4F8F6;
+    --card-bg: #FFFFFF;
+    --border-color: #e0e6ed;
+    --dark-bg: #212529;
+
+    /* Kiểu chữ */
+    --font-primary: 'Poppins', sans-serif; /* Dùng cho tiêu đề, thương hiệu, điều hướng */
+    --font-secondary: 'Lato', sans-serif;  /* Dùng cho văn bản thường */
+}
+
+/* === THIẾT LẬP CHUNG === */
+body {
+    font-family: var(--font-secondary);
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    line-height: 1.6;
+}
+
+main {
+    min-height: 60vh;
+}
+
+/* === HEADER === */
+header.navbar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.3s, box-shadow 0.3s;
+    z-index: 1000;
+}
+
+header .logo {
+    color: var(--accent-green) !important;
+    transition: transform 0.3s ease;
+}
+
+header .logo:hover {
+    transform: rotate(-10deg) scale(1.1);
+}
+
+header .navbar-brand {
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+}
+
+header .navbar-brand:hover {
+    color: #388E3C; /* Màu xanh đậm hơn */
+}
+
+header .nav-link {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    color: var(--dark-text) !important;
+    margin: 0 6px;
+    transition: color 0.3s, transform 0.2s;
+}
+
+header .nav-link:hover {
+    color: var(--accent-green) !important;
+    transform: translateY(-2px);
+}
+
+header .dropdown-menu {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+header .dropdown-item {
+    font-family: var(--font-primary);
+    transition: background 0.2s, color 0.2s;
+}
+
+header .dropdown-item:hover {
+    background: #e9f5e9;
+    color: var(--accent-green);
+}
+
+header .btn {
+    border-radius: 30px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+header .btn-outline-secondary:hover {
+    background: #444;
+    color: #fff;
+}
+
+header .btn-outline-success:hover {
+    background: var(--accent-green);
+    color: #fff;
+}
+
+header.sticky {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* === FOOTER === */
+.footer-custom {
+    background: var(--dark-bg);
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+.footer-link {
+    color: #ccc;
+    text-decoration: none;
+    margin: 0 5px;
+    transition: color 0.3s;
+}
+
+.footer-link:hover {
+    color: var(--accent-green);
+}
+
+.footer-social {
+    color: #ccc;
+    margin-left: 10px;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+}
+
+.footer-social:hover {
+    color: var(--accent-green);
+}
+
+/* === HERO SECTION (Thường dùng ở trang chủ) === */
+.hero-section {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 80px 0;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+
+.hero-section input[type="text"] {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    padding: 0.75rem 1rem;
+}
+
+.hero-section button {
+    border-radius: 8px;
+}
+
+/* === DARK MODE === */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+body.dark-mode .navbar,
+body.dark-mode .card,
+body.dark-mode .dropdown-menu {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+}
+
+body.dark-mode .nav-link,
+body.dark-mode .dropdown-item,
+body.dark-mode .card-title {
+    color: #90caf9;
+}
+
+body.dark-mode .btn-outline-success {
+    border-color: #90caf9;
+    color: #90caf9;
+}
+
+body.dark-mode .hero-section { background-color: #1a1a1a; color: #f5f5f5; }
+body.dark-mode .features-section { background-color: #222; }
+body.dark-mode .highlight-section { background-color: #1e1e1e; }
+body.dark-mode .card { background-color: #2a2a2a; color: #e0e0e0; }
+body.dark-mode .search-location input[type="text"] {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    border: 1px solid #444;
+}
+body.dark-mode .suggestion-box { background-color: #2a2a2a; border-color: #444; }

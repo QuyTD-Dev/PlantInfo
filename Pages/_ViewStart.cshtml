@@ -1,0 +1,10 @@
+﻿@{
+    if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        Layout = "_EndUserLayoutLoggedIn";
+    }
+    else
+    {
+        Layout = "_EndUserLayout";
+    }
+}

@@ -1,0 +1,72 @@
+@* @model PlantInfo.Pages.Enduser.Categories.IndexModel
+
+<div class="row">
+    @foreach (var category in Model.Categories)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">@category.Name</h5>
+                    <p class="card-text">@category.Description</p>
+                    <a href="/Enduser/Categories/Details/@category.CategoryId" class="btn btn-outline-success">Xem cây thuộc danh mục</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<nav aria-label="Category pagination">
+    <ul class="pagination justify-content-center">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                <a class="page-link category-page-link"
+                   href="?keyword=@Model.Keyword&CurrentPage=@i"
+                   data-page="@i">
+                    @i
+                </a>
+            </li>
+        }
+    </ul>
+</nav> *@
+
+@model PlantInfo.Pages.Enduser.Categories.IndexModel
+
+<div class="row">
+    @foreach (var category in Model.Categories)
+    {
+        <div class="col-lg-4 col-md-6 mb-4">
+            @* Sử dụng lớp .category-card mới *@
+            <div class="card h-100 category-card">
+                <div class="card-body d-flex flex-column">
+                    @* Thêm icon vào đây. Bạn có thể thay đổi icon cho từng danh mục nếu muốn *@
+                    <i class="fas fa-leaf category-card-icon"></i>
+                    
+                    <h5 class="card-title">@category.Name</h5>
+                    <p class="card-text">@category.Description</p>
+                    
+                    @* Sử dụng lớp .btn-outline-primary mới và mt-auto để đẩy nút xuống dưới *@
+                    <a href="/Enduser/Categories/Details/@category.CategoryId" class="btn btn-outline-primary mt-auto">Xem cây</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Category pagination" class="mt-4">
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                    <a class="page-link category-page-link"
+                       href="?keyword=@Model.Keyword&CurrentPage=@i"
+                       data-page="@i">
+                        @i
+                    </a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

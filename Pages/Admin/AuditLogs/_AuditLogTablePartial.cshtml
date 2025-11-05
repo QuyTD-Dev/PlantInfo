@@ -1,0 +1,46 @@
+@model PlantInfo.Pages.Admin.AuditLogs.AuditLogModel
+
+<table class="table table-bordered table-hover table-sm logs-table">
+    <thead class="table-light">
+        <tr>
+            <th>#</th>
+            <th>Table</th>
+            <th>Record ID</th>
+            <th>Action</th>
+            <th>Changed By</th>
+            <th>Changed At</th>
+            <th>Data</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var log in Model.Logs)
+        {
+            <tr>
+                <td>@log.LogId</td>
+                <td>@log.TableName</td>
+                <td>@log.RecordId</td>
+                <td>@log.Action</td>
+                <td>@log.ChangedBy</td>
+                <td>@log.ChangedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary view-json-btn" data-bs-toggle="modal"
+                        data-bs-target="#jsonModal" data-json='@log.ChangedData'>
+                        <i class="fas fa-eye"></i> Xem
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination justify-content-center">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                <a class="page-link audit-page-link" href="?keyword=@Model.Keyword&CurrentPage=@i" data-page="@i">
+                    @i</a>
+            </li>
+        }
+    </ul>
+</nav>

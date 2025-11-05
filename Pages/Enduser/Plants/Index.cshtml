@@ -1,0 +1,76 @@
+@page
+@model PlantInfo.Pages.Enduser.Plants.IndexModel
+@{
+    ViewData["Title"] = "Tra cứu cây trồng";
+    @* Layout = "_EndUserLayout"; *@
+}
+<link rel="stylesheet" href="~/css/enduser-plants.css" />
+<link rel="stylesheet" href="~/css/enduser-style.css" />
+
+<div class="container py-5">
+    <h2 class="text-center text-success mb-4">Tra cứu cây trồng</h2>
+
+    <!-- Bộ lọc -->
+    <form method="get" class="row g-3 mb-4" id="plantSearchForm">
+        <div class="col-md-4">
+            <input type="text" name="keyword" class="form-control" placeholder="Tìm theo tên..."
+                value="@Model.Keyword" />
+        </div>
+        <div class="col-md-3">
+            <select name="categoryId" class="form-select">
+                <option value="">-- Danh mục --</option>
+                @foreach (var cat in Model.Categories)
+                {
+                    <option value="@cat.CategoryId" selected="@(Model.CategoryId == cat.CategoryId)">
+                        @cat.Name
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="tagId" class="form-select">
+                <option value="">-- Thẻ --</option>
+                @foreach (var tag in Model.Tags)
+                {
+                    <option value="@tag.TagId" selected="@(Model.TagId == tag.TagId)">
+                        @tag.Name
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-success">Lọc</button>
+        </div>
+    </form>
+
+    <!-- Container để AJAX partial -->
+    <div id="plantListContainer">
+        @await Html.PartialAsync("_PlantListPartial", Model)
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).on('click', '.plant-page-link', function (e) {
+            e.preventDefault();
+            const url = $(this).attr('href');
+            $.get('/Enduser/Plants?handler=PlantListPartial&' + url.split('?')[1], function (html) {
+                $('#plantListContainer').html(html);
+            }).fail(function (xhr) {
+                alert('Không thể tải dữ liệu trang!');
+            });
+        });
+
+        // Nếu muốn bộ lọc dùng AJAX, thêm đoạn sau:
+        $('#plantSearchForm').on('submit', function (e) {
+            e.preventDefault();
+            const query = $(this).serialize();
+            $.get('/Enduser/Plants?handler=PlantListPartial&' + query, function (html) {
+                $('#plantListContainer').html(html);
+            }).fail(function (xhr) {
+                alert('Không thể tải dữ liệu!');
+            });
+        });
+    </script>
+}

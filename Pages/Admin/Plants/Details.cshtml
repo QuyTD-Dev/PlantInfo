@@ -1,0 +1,179 @@
+@page "{id:int}"
+@model PlantInfo.Pages.Admin.Plants.DetailsModel
+@{
+    ViewData["Title"] = "Plant Details";
+    Layout = "_AdminLayout";
+}
+
+<h1 class="mb-4"><i class="fas fa-leaf me-2"></i>Plant Details</h1>
+
+@if (Model.Plant != null)
+{
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-success text-white">
+            <strong>@Model.Plant.ScientificName</strong>
+            @if (!string.IsNullOrWhiteSpace(Model.Plant.CommonName))
+            {
+                <span class="text-light">(@Model.Plant.CommonName)</span>
+            }
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Description</dt>
+                <dd class="col-sm-9">@Model.Plant.Description</dd>
+
+                <dt class="col-sm-3">Origin</dt>
+                <dd class="col-sm-9">@Model.Plant.Origin</dd>
+
+                <dt class="col-sm-3">Tooltip</dt>
+                <dd class="col-sm-9">@Model.Plant.TooltipText</dd>
+
+                <dt class="col-sm-3">Status</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Plant.IsActive)
+                    {
+                        <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i> Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary"><i class="fas fa-times-circle me-1"></i> Inactive</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Growth Type</dt>
+                <dd class="col-sm-9">@Model.Plant.GrowthType?.Name</dd>
+
+                <dt class="col-sm-3">Taxonomy</dt>
+                <dd class="col-sm-9">
+                    Kingdom: @Model.Plant.Taxonomy?.Kingdom<br />
+                    Phylum: @Model.Plant.Taxonomy?.Phylum<br />
+                    Class: @Model.Plant.Taxonomy?.Class<br />
+                    Order: @Model.Plant.Taxonomy?.Order<br />
+                    Family: @Model.Plant.Taxonomy?.Family<br />
+                    Genus: @Model.Plant.Taxonomy?.Genus<br />
+                    Species: @Model.Plant.Taxonomy?.Species
+                </dd>
+
+                @* <dt class="col-sm-3">Created By</dt>
+                <dd class="col-sm-9">@Model.Plant.CreatedByNavigation?.Username</dd> *@
+
+                <dt class="col-sm-3">Created At</dt>
+                <dd class="col-sm-9">@Model.Plant.CreatedAt.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                <dt class="col-sm-3">Updated At</dt>
+                <dd class="col-sm-9">@Model.Plant.UpdatedAt.ToString("dd/MM/yyyy HH:mm")</dd>
+            </dl>
+        </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="mb-4">
+        <h5><i class="fas fa-folder-open me-2"></i>Categories</h5>
+        @if (Model.Plant.Categories.Any())
+        {
+            @foreach (var cat in Model.Plant.Categories)
+            {
+                <span class="badge bg-primary me-1">@cat.Name</span>
+            }
+        }
+        else
+        {
+            <span class="text-muted">No categories assigned.</span>
+        }
+    </div>
+
+    <!-- Tags -->
+    <div class="mb-4">
+        <h5><i class="fas fa-tags me-2"></i>Tags</h5>
+        @if (Model.Plant.Tags.Any())
+        {
+            @foreach (var tag in Model.Plant.Tags)
+            {
+                <span class="badge bg-info text-dark me-1">@tag.Name</span>
+            }
+        }
+        else
+        {
+            <span class="text-muted">No tags assigned.</span>
+        }
+    </div>
+
+    <!-- Diseases -->
+    <div class="mb-4">
+        <h5><i class="fas fa-virus me-2"></i>Diseases</h5>
+        @if (Model.Plant.Diseases.Any())
+        {
+            <ul>
+                @foreach (var dis in Model.Plant.Diseases)
+                {
+                    <li><strong>@dis.Name</strong> - @dis.Description</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <span class="text-muted">No diseases linked.</span>
+        }
+    </div>
+
+    <!-- Images -->
+    <div class="mb-4">
+        <h5><i class="fas fa-image me-2"></i>Images</h5>
+        @if (Model.Plant.PinfoPlantImages.Any())
+        {
+            <div class="row">
+                @foreach (var img in Model.Plant.PinfoPlantImages)
+                {
+                    <div class="col-md-3 mb-3">
+                        <img src="@img.FilePath" alt="@img.FileName" class="img-fluid rounded shadow-sm plant-image" />
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <span class="text-muted">No images uploaded.</span>
+        }
+    </div>
+
+    <!-- Care Instructions -->
+    <div class="mb-4">
+        <h5><i class="fas fa-hand-holding-water me-2"></i>Care Instructions</h5>
+        @if (Model.Plant.PinfoCareInstructions.Any())
+        {
+            <ul>
+                @foreach (var ci in Model.Plant.PinfoCareInstructions)
+                {
+                    <li>@ci.Content</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <span class="text-muted">No care instructions.</span>
+        }
+    </div>
+
+    <div>
+        <a asp-page="Edit" asp-route-id="@Model.Plant.PlantId" class="btn btn-warning">
+            <i class="fas fa-pen me-1"></i> Edit
+        </a>
+        <a asp-page="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-1"></i> Back to List
+        </a>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">Plant not found.</div>
+}
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+                new bootstrap.Tooltip(el);
+            });
+        });
+    </script>
+}

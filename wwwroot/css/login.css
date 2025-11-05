@@ -1,0 +1,27 @@
+/* Soft Minimalism Login Form - Complete & Self-Contained */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter",
+    system-ui, sans-serif;
+  background: linear-gradient(135deg, #e6f4ea 0%, #b3e6c9 50%, #99d19c 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  line-height: 1.5;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Thêm vào file login.css */
+a.text-primary.small:hover {
+  color: #198754 !important; /* Màu xanh Bootstrap success */
+  text-decoration: underline;
+}

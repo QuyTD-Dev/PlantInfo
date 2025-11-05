@@ -1,0 +1,46 @@
+@page "{reportName?}"
+@model PlantInfo.Pages.Reports.ViewReportModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = $"Xem báo cáo {Model.ReportName}";
+}
+<h2>Xem báo cáo: @Model.ReportName</h2>
+<div id="viewer" style="height:700px;"></div>
+
+@section Scripts {
+    <!-- CSS cho giao diện Viewer -->
+    <link rel="stylesheet" href="https://cdn.mescius.com/activereportsjs/5.latest/styles/ar-js-ui.css" />
+    <link rel="stylesheet" href="https://cdn.mescius.com/activereportsjs/5.latest/styles/ar-js-viewer.css" />
+
+    <!-- Core + Viewer scripts -->
+    <script src="https://cdn.mescius.com/activereportsjs/5.latest/dist/ar-js-core.js"></script>
+    <script src="https://cdn.mescius.com/activereportsjs/5.latest/dist/ar-js-viewer.js"></script>
+
+    <script>
+        const reportName = '@Model.ReportName';
+
+        // Load file report JSON
+        fetch(`/Reports/${reportName}.rdlx-json`)
+            .then(res => {
+                if (!res.ok) throw new Error("Không load được report definition");
+                return res.json();
+            })
+            .then(reportDef => {
+                // Load dữ liệu 
+                return fetch('/api/plants-report')
+                    .then(r => {
+                        if (!r.ok) throw new Error("Không load được dữ liệu");
+                        return r.json();
+                    })
+                    .then(data => ({ reportDef, data }));
+            })
+            .then(({ reportDef, data }) => {
+                // Khởi tạo Viewer (v5)
+                const viewer = new MESCIUS.ActiveReportsJS.ReportViewer.Viewer("#viewer", { language: "vi" });
+
+                // Đảm bảo key "PlantsData" trùng với DataSourceName trong file .rdlx-json
+                viewer.open(reportDef, { PlantsData: data });
+            })
+            .catch(err => console.error("Lỗi khi mở report:", err));
+    </script>
+}

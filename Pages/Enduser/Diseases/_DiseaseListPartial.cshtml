@@ -1,0 +1,73 @@
+@* @model PlantInfo.Pages.Enduser.Diseases.IndexModel
+
+<div class="row">
+    @foreach (var disease in Model.Diseases)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-danger">
+                <div class="card-body">
+                    <h5 class="card-title text-danger">@disease.Name</h5>
+                    <p class="card-text">@disease.Description</p>
+                    <a href="/Enduser/Diseases/Details/@disease.DiseaseId" class="btn btn-outline-danger">Xem cây bị ảnh hưởng</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<nav aria-label="Disease pagination">
+    <ul class="pagination justify-content-center">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                <a class="page-link disease-page-link"
+                   href="?keyword=@Model.Keyword&CurrentPage=@i"
+                   data-page="@i">
+                    @i
+                </a>
+            </li>
+        }
+    </ul>
+</nav> *@
+
+@model PlantInfo.Pages.Enduser.Diseases.IndexModel
+
+<div class="row">
+    @foreach (var disease in Model.Diseases)
+    {
+        <div class="col-lg-4 col-md-6 mb-4">
+            @* Sử dụng lớp .disease-card mới *@
+            <div class="card h-100 disease-card">
+                <div class="card-body d-flex flex-column">
+                    @* Thêm icon cảnh báo *@
+                    <i class="fas fa-exclamation-triangle disease-card-icon"></i>
+                    
+                    <h5 class="card-title">@disease.Name</h5>
+                    <p class="card-text">@disease.Description</p>
+                    
+                    @* Nút bấm đã được định nghĩa lại trong CSS *@
+                    <a href="/Enduser/Diseases/Details/@disease.DiseaseId" class="btn btn-outline-danger mt-auto align-self-start">Xem chi tiết</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (Model.TotalPages > 1)
+{
+    @* Thêm lớp .theme-warning để đổi màu phân trang *@
+    <nav aria-label="Disease pagination" class="mt-4">
+        <ul class="pagination justify-content-center theme-warning">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                    <a class="page-link disease-page-link"
+                       href="?keyword=@Model.Keyword&CurrentPage=@i"
+                       data-page="@i">
+                        @i
+                    </a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

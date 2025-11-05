@@ -1,0 +1,130 @@
+/* === BẢNG MÀU VÀ FONT CHỮ (PHẦN CHUNG) === */
+:root {
+    --primary-green: #A8D8B9;
+    --accent-green: #4CAF50;
+    --dark-text: #333745;
+    --light-text: #6c757d;
+    --light-bg: #F4F8F6;
+    --card-bg: #FFFFFF;
+    --border-color: #e0e6ed;
+
+    --font-primary: 'Poppins', sans-serif;
+    --font-secondary: 'Lato', sans-serif;
+}
+
+/* === THIẾT LẬP CHUNG === */
+body {
+    background-color: var(--light-bg);
+    font-family: var(--font-secondary);
+    color: var(--dark-text);
+}
+
+/* === TIÊU ĐỀ TRANG (CHUNG) === */
+/* .page-header {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    color: var(--accent-green);
+    margin-bottom: 2rem;
+    text-align: center;
+} */
+
+/* === THANH TÌM KIẾM (CHUNG) === */
+.search-bar-wrapper {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2.5rem;
+}
+
+.search-bar-wrapper .form-control {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.search-bar-wrapper .form-control:focus {
+    border-color: var(--accent-green);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+.search-bar-wrapper .btn-primary {
+    background-color: var(--accent-green);
+    border-color: var(--accent-green);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.search-bar-wrapper .btn-primary:hover {
+    background-color: #45a049;
+    border-color: #45a049;
+}
+
+/* Gợi ý tìm kiếm (chung) */
+#searchSuggestions .suggestion-item:hover {
+    background-color: #e9f5e9;
+}
+
+/* === PHÂN TRANG (CHUNG) === */
+.pagination .page-item .page-link {
+    color: var(--accent-green);
+    border-radius: 50%;
+    margin: 0 5px;
+    border: none;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--accent-green);
+    color: white;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+}
+
+.pagination .page-item .page-link:hover {
+    background-color: #e9f5e9;
+}
+
+.pagination .page-item.active .page-link:hover {
+    background-color: #45a049;
+}
+
+/* === NÚT BẤM CHUNG (TÙY CHỌN) === */
+.btn-outline-primary {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--accent-green);
+    color: white;
+}
+
+/* Nút bấm cơ bản */
+.btn {
+  background: linear-gradient(90deg, #43E9AF 0%, #38FA07 100%);
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 12px 32px;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  font-weight: 600;
+  font-size: 1.08rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 0 6px rgba(76, 175, 80, 0.15); /* viền mờ nhẹ */
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s, transform 0.2s, color 0.2s;
+  position: relative;
+  overflow: hidden;
+}

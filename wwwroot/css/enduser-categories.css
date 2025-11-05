@@ -1,0 +1,34 @@
+/* === THIẾT KẾ THẺ DANH MỤC (TRANG CATEGORIES) === */
+.category-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease-in-out;
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.category-card-icon {
+    font-size: 2.5rem;
+    color: var(--accent-green);
+    margin-bottom: 1rem;
+}
+
+.category-card .card-title {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    color: var(--dark-text);
+    margin-bottom: 0.5rem;
+}
+
+.category-card .card-text {
+    color: var(--light-text);
+    margin-bottom: 1.5rem;
+    min-height: 48px;
+}

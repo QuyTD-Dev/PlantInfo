@@ -1,0 +1,412 @@
+@page
+@model PlantInfo.Pages.Admin.Plants.IndexModel
+@{
+    ViewData["Title"] = "Manage Plants";
+    Layout = "_AdminLayout";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/plants.css" />
+
+</head>
+
+<body class="plants-page">
+    @* container *@
+    <div class="py-4 content-wrapper">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0 text-primary"><i class="bi bi-tree-fill me-2"></i>Plant Management</h5>
+            <a asp-page="Add" class="btn btn-success mb-4">
+                <i class="fas fa-plus-circle me-1"></i> Add New Plant
+            </a>
+        </div>
+
+        <form method="get" class="row g-3 mb-4 search-form border rounded p-3 shadow-sm bg-light">
+            <h5 class="mb-3"><i class="bi bi-search"></i> Advanced Plant Search</h5>
+
+            <!-- Accordion nhóm tiêu chí -->
+            <div class="accordion" id="searchAccordion">
+                <!-- Nhóm 1: Thông tin cơ bản -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingBasic">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseBasic">
+                            Basic Info
+                        </button>
+                    </h2>
+                    <div id="collapseBasic" class="accordion-collapse collapse show">
+                        <div class="accordion-body row g-3">
+
+                            <!-- Scientific Name -->
+                            <div class="col-md-4 position-relative">
+                                <input id="scientificNameInput" name="ScientificName" asp-for="ScientificName"
+                                    class="form-control" placeholder="Scientific Name" data-bs-toggle="tooltip"
+                                    title="Tên khoa học của cây" autocomplete="off" />
+                                <ul id="scientificSuggestions" class="list-group position-absolute w-100 z-3"
+                                    style="top:100%; display:none;"></ul>
+                            </div>
+
+                            <!-- Common Name -->
+                            <div class="col-md-4 position-relative">
+                                <input id="commonNameInput" name="CommonName" asp-for="CommonName" class="form-control"
+                                    placeholder="Common Name" data-bs-toggle="tooltip" title="Tên thường gọi"
+                                    autocomplete="off" />
+                                <ul id="commonSuggestions" class="list-group position-absolute w-100 z-3"
+                                    style="top:100%; display:none;"></ul>
+                            </div>
+
+                            <!-- Origin -->
+                            <div class="col-md-4 position-relative">
+                                <input id="originInput" name="Origin" asp-for="Origin" class="form-control"
+                                    placeholder="Origin" data-bs-toggle="tooltip" title="Nguồn gốc cây"
+                                    autocomplete="off" />
+                                <ul id="originSuggestions" class="list-group position-absolute w-100 z-3"
+                                    style="top:100%; display:none;"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nhóm 2: Phân loại & trạng thái -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTaxonomy">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseTaxonomy">
+                            Classification & Status
+                        </button>
+                    </h2>
+                    <div id="collapseTaxonomy" class="accordion-collapse collapse">
+                        <div class="accordion-body row g-3">
+
+                            <!-- Family -->
+                            <div class="col-md-3 position-relative">
+                                <input id="familyInput" name="Family" asp-for="Family" class="form-control"
+                                    placeholder="Family" autocomplete="off" />
+                                <ul id="familySuggestions" class="list-group position-absolute w-100 z-3"
+                                    style="top:100%; display:none;"></ul>
+                            </div>
+
+                            <!-- Genus -->
+                            <div class="col-md-3 position-relative">
+                                <input id="genusInput" name="Genus" asp-for="Genus" class="form-control"
+                                    placeholder="Genus" autocomplete="off" />
+                                <ul id="genusSuggestions" class="list-group position-absolute w-100 z-3"
+                                    style="top:100%; display:none;"></ul>
+                            </div>
+
+                            <!-- Species -->
+                            <div class="col-md-3 position-relative">
+                                <input id="speciesInput" name="Species" asp-for="Species" class="form-control"
+                                    placeholder="Species" autocomplete="off" />
+                                <ul id="speciesSuggestions" class="list-group position-absolute w-100 z-3"
+                                    style="top:100%; display:none;"></ul>
+                            </div>
+                            <div class="col-md-3">
+                                <select asp-for="GrowthTypeId" class="form-select" asp-items="Model.GrowthTypeOptions">
+                                    <option value="">-- Growth Type --</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select asp-for="IsActive" class="form-select">
+                                    <option value="">-- Status --</option>
+                                    <option value="true">Active</option>
+                                    <option value="false">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nhóm 3: Ngày tạo & người tạo -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingMeta">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseMeta">
+                            Metadata
+                        </button>
+                    </h2>
+                    <div id="collapseMeta" class="accordion-collapse collapse">
+                        <div class="accordion-body row g-3">
+                            <div class="col-md-3">
+                                <input asp-for="CreatedFrom" type="date" class="form-control"
+                                    placeholder="Created From" />
+                            </div>
+                            <div class="col-md-3">
+                                <input asp-for="CreatedTo" type="date" class="form-control" placeholder="Created To" />
+                            </div>
+                            <div class="col-md-3">
+                                <select asp-for="CreatedBy" class="form-select" asp-items="Model.UserOptions">
+                                    <option value="">-- Created By --</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nhóm 4: Liên kết & phân loại -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingRelations">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseRelations">
+                            Tags, Categories & Diseases
+                        </button>
+                    </h2>
+                    <div id="collapseRelations" class="accordion-collapse collapse">
+                        <div class="accordion-body row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Categories</label>
+                                <select asp-for="SelectedCategoryIds" asp-items="Model.CategoryOptions"
+                                    class="form-select" multiple></select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Tags</label>
+                                <select asp-for="SelectedTagIds" asp-items="Model.TagOptions" class="form-select"
+                                    multiple></select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Diseases</label>
+                                <select asp-for="SelectedDiseaseIds" asp-items="Model.DiseaseOptions"
+                                    class="form-select" multiple></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút tìm kiếm -->
+            <div class="col-12 text-end mt-3">
+                <button class="btn btn-primary me-2"><i class="bi bi-search"></i> Search</button>
+                <a asp-page="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-counterclockwise"></i>
+                    Reset</a>
+                <button type="button" id="exportCsvBtn" class="btn btn-outline-success me-2">
+                    <i class="bi bi-file-earmark-spreadsheet"></i> Export CSV
+                </button>
+                <button type="button" id="exportExcelBtn" class="btn btn-outline-info">
+                    <i class="bi bi-file-earmark-excel"></i> Export Excel
+                </button>
+            </div>
+        </form>
+
+        <div id="plantTableContainer">
+            @await Html.PartialAsync("_PlantTablePartial", Model)
+        </div>
+
+    </div>
+
+    <!-- Modal xác nhận xóa -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="deleteModalLabel"><i class="fas fa-exclamation-triangle me-2"></i> Xác
+                        nhận xóa</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    Bạn có chắc chắn muốn xóa cây trồng này không?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Xóa</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast thông báo -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+        <div id="adminToast" class="toast align-items-center text-white bg-success border-0" role="alert"
+            aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="adminToastMessage"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Đóng"></button>
+            </div>
+        </div>
+    </div>
+
+
+    @section Scripts {
+
+
+        <script>
+            $(function () {
+                // Tooltip
+                $('[data-bs-toggle="tooltip"]').tooltip();
+
+                // Search loading spinner
+                $('.search-form').on('submit', function () {
+                    const btn = $(this).find('button[type="submit"]');
+                    btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span> Đang tìm...');
+                });
+
+                // Modal xác nhận xóa
+                let deleteFormTarget = null;
+                $('.delete-form').on('submit', function (e) {
+                    e.preventDefault();
+                    deleteFormTarget = this;
+                    $('#deleteModal').modal('show');
+                });
+
+                $('#confirmDeleteBtn').on('click', function () {
+                    const btn = $(deleteFormTarget).find('button');
+                    btn.addClass('btn-loading').html('<span class="spinner-border spinner-border-sm"></span>');
+                    $('#deleteModal').modal('hide');
+
+                    setTimeout(() => {
+                        btn.removeClass('btn-loading').html('<i class="fas fa-trash"></i>');
+                        showToast('Đã xóa cây trồng (giả lập)', 'danger');
+                    }, 1200);
+                });
+
+                // Toast nâng cao
+                function showToast(message, type = 'success') {
+                    const toastMsg = $('#adminToastMessage');
+                    const toastEl = $('#adminToast');
+                    toastEl.removeClass().addClass(`toast align-items-center text-white bg-${type} border-0`);
+                    toastMsg.html(`<i class="fas fa-check-circle me-2"></i> ${message}`);
+                    const toast = new bootstrap.Toast(toastEl[0]);
+                    toast.show();
+                }
+            });
+        </script>
+
+        <script>
+            $(document).on('click', '.page-ajax-link', function (e) {
+                e.preventDefault();
+                const page = $(this).data('page');
+                const form = $('.search-form');
+                const query = form.serialize() + `&CurrentPage=${page}`;
+
+                console.log("AJAX pagination triggered for page:", page);
+                console.log("Query string:", query);
+
+                $.get('/Admin/Plants?handler=TablePartial&' + query, function (html) {
+                    console.log("AJAX response received");
+                    $('#plantTableContainer').html(html);
+                    $('[data-bs-toggle="tooltip"]').tooltip();
+                }).fail(function (xhr) {
+                    console.error("AJAX request failed:", xhr.responseText);
+                });
+            });
+        </script>
+
+        <script>
+            function setupAutocomplete(inputId, listId, fieldName) {
+                const $input = $('#' + inputId);
+                const $list = $('#' + listId);
+
+                $input.on('input', function () {
+                    const query = $input.val();
+                    if (query.length < 2) {
+                        $list.hide();
+                        return;
+                    }
+
+                    $.get('@Url.Page("Index", "Suggestions")', { query: query, field: fieldName }, function (data) {
+                        if (!data || data.length === 0) {
+                            $list.hide();
+                            return;
+                        }
+
+                        let html = '';
+                        data.forEach(item => {
+                            html += `<li class="list-group-item suggestion-item">${item}</li>`;
+                        });
+                        $list.html(html).show();
+                    });
+                });
+
+                $list.on('click', '.suggestion-item', function () {
+                    $input.val($(this).text());
+                    $list.hide();
+                });
+
+                $(document).click(function (e) {
+                    if (!$(e.target).closest('#' + inputId + ', #' + listId).length) {
+                        $list.hide();
+                    }
+                });
+            }
+
+            $(document).ready(function () {
+                setupAutocomplete('scientificNameInput', 'scientificSuggestions', 'ScientificName');
+                setupAutocomplete('commonNameInput', 'commonSuggestions', 'CommonName');
+                setupAutocomplete('genusInput', 'genusSuggestions', 'Genus');
+                setupAutocomplete('familyInput', 'familySuggestions', 'Family');
+                setupAutocomplete('speciesInput', 'speciesSuggestions', 'Species');
+                setupAutocomplete('originInput', 'originSuggestions', 'Origin');
+            });
+        </script>
+
+        @* <script>
+            document.getElementById('exportCsvBtn').onclick = function () {
+                window.location.href = '/Admin/Plants/Index?handler=ExportCsv' + window.location.search;
+            };
+
+            document.getElementById('exportExcelBtn').onclick = function () {
+                window.location.href = '/Admin/Plants/Index?handler=ExportExcel' + window.location.search;
+            };
+        </script> *@
+
+        <script>
+            function getQueryParams(queryString) {
+                // Loại bỏ dấu ? ở đầu nếu có
+                if (queryString.startsWith('?')) queryString = queryString.substring(1);
+                const params = {};
+                queryString.split('&').forEach(pair => {
+                    if (pair) {
+                        const [key, value] = pair.split('=');
+                        params[decodeURIComponent(key)] = decodeURIComponent(value || '');
+                    }
+                });
+                return params;
+            }
+
+            document.getElementById('exportCsvBtn').onclick = function () {
+                event.preventDefault();
+                console.log("Export CSV button clicked.");
+                console.log("Redirecting to export CSV with filters...");
+
+                const query = window.location.search;
+                console.log("Full query string:", query);
+
+                const params = getQueryParams(query);
+                console.log("Parsed filter parameters:");
+                for (const [key, value] of Object.entries(params)) {
+                    console.log(`  ${key}: ${value}`);
+                }
+
+                window.location.href = '/Admin/Plants/Index?handler=ExportCsv' + query;
+            };
+
+            document.getElementById('exportExcelBtn').onclick = function () {
+                event.preventDefault();
+                console.log("Export Excel button clicked.");
+                console.log("Redirecting to export Excel with filters...");
+
+                const query = window.location.search;
+                console.log("Full query string:", query);
+
+                const params = getQueryParams(query);
+                console.log("Parsed filter parameters:");
+                for (const [key, value] of Object.entries(params)) {
+                    console.log(`  ${key}: ${value}`);
+                }
+
+                window.location.href = '/Admin/Plants/Index?handler=ExportExcel' + query;
+            };
+
+        </script>
+
+    }
+
+</body>
+
+</html>

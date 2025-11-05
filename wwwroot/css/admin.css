@@ -1,0 +1,53 @@
+/* Background for admin pages */
+.admin-body {
+    background-color: #f4f6f9;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* HEADER */
+.admin-header {
+    background: linear-gradient(90deg, #2c3e50, #27ae60);
+}
+.admin-header .logo {
+    height: 40px;
+}
+.admin-header .nav-link {
+    font-weight: 500;
+    margin: 0 5px;
+}
+.admin-header .nav-link:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+.admin-footer {
+    background: #2c3e50;
+}
+
+/* MAIN CONTENT */
+main {
+    flex: 1;
+}
+
+/* Table styling for admin pages */
+.table {
+    background-color: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.table thead {
+    background-color: #e9ecef;
+}
+.table-hover tbody tr:hover {
+    background-color: #f1f3f5;
+}
+
+/* Xử lí ảnh */
+.plant-image {
+    width: 200px;       /* chiều rộng cố định */
+    height: 200px;      /* chiều cao cố định */
+    object-fit: cover;  /* cắt ảnh để vừa khung, giữ tỷ lệ */
+    border-radius: 8px; /* bo góc nhẹ */
+}

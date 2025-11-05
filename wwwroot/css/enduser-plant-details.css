@@ -1,0 +1,112 @@
+.main-image {
+  max-height: 450px;
+  max-width: 100%; /* không vượt quá container */
+  width: auto; /* giữ tỉ lệ */
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Thumbnail */
+.thumb-image {
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+img.thumb-image {
+  width: 80px !important;
+  height: 80px !important;
+  object-fit: cover;
+}
+
+.thumb-image:hover {
+  border-color: #28a745;
+  transform: scale(1.05);
+}
+.active-thumb {
+  border-color: #28a745;
+}
+
+/* Typography */
+h2.text-success {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+h4 {
+  font-weight: bold;
+}
+h5.text-muted {
+  font-style: italic;
+}
+
+/* Tổng thể */
+body {
+  background-color: #f9fdf9;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Badge */
+.badge {
+  font-size: 0.9rem;
+  padding: 0.5em 0.75em;
+  border-radius: 0.5rem;
+}
+
+/* Danh sách bệnh & bình luận */
+.list-group-item {
+  border-bottom: 1px solid #eee;
+  background-color: #f9f9f9;
+}
+.list-group-item strong {
+  color: #28a745;
+}
+.list-group-item p {
+  margin: 0.25rem 0;
+}
+
+/* Star rating */
+.star-rating {
+  direction: rtl;
+  display: inline-flex;
+  font-size: 2rem;
+}
+.star-rating input {
+  display: none;
+}
+.star-rating label {
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.star-rating input:checked ~ label {
+  color: #ffc107;
+}
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+  color: #ffdb58;
+}
+
+/* Nút yêu thích */
+.btn-outline-danger,
+.btn-danger {
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+.btn-outline-danger:hover,
+.btn-danger:hover {
+  transform: scale(1.05);
+}
+
+.d-flex {
+  flex-wrap: wrap;
+}
+
+.thumbnails-container {
+  display: flex;
+  overflow-x: auto;
+  gap: .5rem;
+  padding-bottom: .5rem;
+}
+.thumbnails-container::-webkit-scrollbar {
+  height: 6px;
+}

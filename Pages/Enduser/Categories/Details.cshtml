@@ -1,0 +1,32 @@
+@page "{id:int}"
+@model PlantInfo.Pages.Enduser.Categories.DetailsModel
+@{
+    ViewData["Title"] = "Cây thuộc danh mục";
+    @* Layout = "_EndUserLayout"; *@
+}
+
+<link rel="stylesheet" href="~/css/enduser-style.css" />
+
+<div class="container py-5">
+    <h2 class="text-success mb-4">Danh mục: @Model.Category.Name</h2>
+
+    <div class="row">
+        @foreach (var plant in Model.Plants)
+        {
+            var image = plant.PinfoPlantImages.FirstOrDefault();
+            var src = image?.FileType == "url" ? image.FilePath : Url.Content(image?.FilePath ?? "");
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="@src" class="card-img-top" alt="@plant.CommonName"
+                        style="height: 200px; object-fit: cover;" />
+                    <div class="card-body">
+                        <h5 class="card-title">@plant.ScientificName</h5>
+                        <p class="card-text text-muted">@plant.CommonName</p>
+                        <a href="/Enduser/Plants/Details/@plant.PlantId" class="btn btn-outline-success">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,39 @@
+/* === THIẾT KẾ ĐÁM MÂY THẺ (TRANG TAGS) === */
+.tag-cloud-container {
+    display: flex;
+    flex-wrap: wrap; /* Cho phép các tag tự động xuống dòng */
+    gap: 1rem; /* Khoảng cách giữa các tag */
+    justify-content: center; /* Căn giữa các tag */
+    padding: 1rem 0;
+}
+
+/* Thiết kế cho mỗi tag (viên thuốc) */
+.tag-pill {
+    display: inline-flex; /* Sắp xếp icon và chữ trên cùng một hàng */
+    align-items: center;
+    background-color: #e9f5e9; /* Màu nền xanh lá rất nhạt */
+    color: var(--dark-text);
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px; /* Bo tròn hoàn toàn */
+    font-family: var(--font-primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.tag-pill:hover {
+    background-color: var(--accent-green);
+    color: white;
+    transform: scale(1.05); /* Phóng to nhẹ khi hover */
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+.tag-pill i {
+    color: var(--accent-green);
+    transition: color 0.3s ease;
+}
+
+.tag-pill:hover i {
+    color: white;
+}

@@ -1,0 +1,57 @@
+@page
+@model PlantInfo.Pages.Reports.IndexModel
+@{
+    ViewData["Title"] = "Reports";
+    Layout = "_AdminLayout";
+}
+<link rel="stylesheet" href="/css/admin-report-list.css">
+
+@* <div class="custom-report-table-container">
+    <h2 style="margin-bottom: 28px; color: #34495e;">Danh sách báo cáo</h2>
+    <table class="custom-report-table">
+        <thead>
+            <tr>
+                <th>Tên báo cáo</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var name in Model.ReportNames)
+            {
+                <tr>
+                    <td>@name</td>
+                    <td>
+                        <a class="btn btn-success" href="/Admin/Reports/ViewReport?reportName=@name">Xem báo cáo</a>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div> *@
+
+<div id="reportListContainer">
+    @await Html.PartialAsync("_ReportListPartial", Model)
+</div>
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        function loadReportPage(page) {
+
+            $.ajax({
+                url: "@Url.Page("Index")",
+                type: "get",
+                data: {
+                    handler: "", // để Razor Pages gọi OnGet mặc định
+                    currentPage: page,
+                    search: search
+                },
+                success: function (partialHtml) {
+                    $('#reportListContainer').html(partialHtml);
+                    window.scrollTo({ top: $('#reportListContainer').offset().top - 80, behavior: 'smooth' });
+                },
+                error: function () {
+                    alert("Lỗi tải dữ liệu phân trang!");
+                }
+            });
+        }
+    </script>
+}

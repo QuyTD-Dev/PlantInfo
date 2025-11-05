@@ -1,0 +1,182 @@
+@* @page
+@model PlantInfo.Pages.Enduser.Taxonomy.IndexModel
+@{
+    ViewData["Title"] = "Phân loại khoa học";
+}
+<link rel="stylesheet" href="~/css/enduser-taxonomy.css" />
+
+<div class="container py-5">
+    <h2 class="text-center text-success mb-4">Phân loại khoa học cây trồng</h2>
+
+    <!-- Thanh tìm kiếm có gợi ý -->
+    <form method="get" class="row g-3 mb-4" id="taxonomySearchForm">
+        <div class="col-md-10">
+            <input type="text" name="keyword" class="form-control" id="taxonomySearchInput"
+                   placeholder="Tìm theo họ, chi..." autocomplete="off" value="@Model.Keyword" />
+            <ul class="list-group position-absolute" id="searchSuggestions" style="z-index: 2; display: none; max-height: 200px; overflow-y: auto;"></ul>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-success">Tìm kiếm</button>
+        </div>
+    </form>
+
+    <!-- Container cho partial AJAX -->
+    <div id="taxonomyListContainer">
+        @await Html.PartialAsync("_TaxonomyListPartial", Model)
+    </div>
+</div>
+
+@section Scripts {
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).on('click', '.taxonomy-page-link', function (e) {
+    e.preventDefault();
+    const url = $(this).attr('href');
+    $.get('/Enduser/Taxonomy?handler=TaxonomyListPartial&' + url.split('?')[1], function (html) {
+        $('#taxonomyListContainer').html(html);
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu trang!');
+    });
+});
+
+$('#taxonomySearchForm').on('submit', function(e) {
+    e.preventDefault();
+    const query = $(this).serialize();
+    $.get('/Enduser/Taxonomy?handler=TaxonomyListPartial&' + query, function (html) {
+        $('#taxonomyListContainer').html(html);
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu!');
+    });
+});
+
+// Autocomplete gợi ý
+$('#taxonomySearchInput').on('input', function () {
+    const val = $(this).val();
+    if (val.length < 1) {
+        $('#searchSuggestions').hide();
+        return;
+    }
+    $.get('/Enduser/Taxonomy?handler=Suggestions&query=' + encodeURIComponent(val), function (data) {
+        const list = $('#searchSuggestions');
+        list.empty();
+        if (data.length === 0) {
+            list.hide();
+            return;
+        }
+        data.forEach(function (item) {
+            list.append('<li class="list-group-item suggestion-item" style="cursor:pointer;">' + item + '</li>');
+        });
+        list.show();
+    });
+});
+$(document).on('click', '.suggestion-item', function () {
+    $('#taxonomySearchInput').val($(this).text());
+    $('#searchSuggestions').hide();
+});
+$(document).click(function (e) {
+    if (!$(e.target).closest('#taxonomySearchInput').length) {
+        $('#searchSuggestions').hide();
+    }
+});
+</script>
+} *@
+
+@page
+@model PlantInfo.Pages.Enduser.Taxonomy.IndexModel
+@{
+    ViewData["Title"] = "Phân loại khoa học";
+    @* Layout = "_EndUserLayout"; *@
+}
+
+@section Styles {
+    @* Nạp file CSS chung và riêng *@
+    <link rel="stylesheet" href="~/css/enduser-style.css" />
+    <link rel="stylesheet" href="~/css/enduser-taxonomy.css" />
+    
+    @* Thêm Google Fonts và Font Awesome (cho icon) *@
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+}
+
+<div class="container py-5">
+    <h1 class="page-header">Phân loại khoa học cây trồng</h1>
+
+    <div class="search-bar-wrapper">
+        <form method="get" class="row g-3 align-items-center" id="taxonomySearchForm">
+            <div class="col-md-10 position-relative">
+                <input type="text" name="keyword" class="form-control" id="taxonomySearchInput"
+                       placeholder="Tìm kiếm theo tên Họ, Chi, Lớp..." autocomplete="off" value="@Model.Keyword" />
+                <ul class="list-group position-absolute w-100" id="searchSuggestions" 
+                    style="z-index: 1000; display: none; max-height: 250px; overflow-y: auto;"></ul>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Container cho partial AJAX -->
+    <div id="taxonomyListContainer">
+        @await Html.PartialAsync("_TaxonomyListPartial", Model)
+    </div>
+</div>
+
+@section Scripts {
+@* Giữ nguyên phần Scripts, có thể thêm cuộn mượt và tự động tìm kiếm *@
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).on('click', '.taxonomy-page-link', function (e) {
+    e.preventDefault();
+    const url = $(this).attr('href');
+    $.get('/Enduser/Taxonomy?handler=TaxonomyListPartial&' + url.split('?')[1], function (html) {
+        $('#taxonomyListContainer').html(html);
+        $('html, body').animate({ scrollTop: $('#taxonomyListContainer').offset().top - 20 }, 'smooth');
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu trang!');
+    });
+});
+
+$('#taxonomySearchForm').on('submit', function(e) {
+    e.preventDefault();
+    const query = $(this).serialize();
+    $.get('/Enduser/Taxonomy?handler=TaxonomyListPartial&' + query, function (html) {
+        $('#taxonomyListContainer').html(html);
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu!');
+    });
+});
+
+// Autocomplete gợi ý...
+$('#taxonomySearchInput').on('input', function () {
+    const val = $(this).val();
+    if (val.length < 1) {
+        $('#searchSuggestions').hide();
+        return;
+    }
+    $.get('/Enduser/Taxonomy?handler=Suggestions&query=' + encodeURIComponent(val), function (data) {
+        const list = $('#searchSuggestions');
+        list.empty();
+        if (data.length === 0) {
+            list.hide();
+            return;
+        }
+        data.forEach(function (item) {
+            list.append('<li class="list-group-item suggestion-item" style="cursor:pointer;">' + item + '</li>');
+        });
+        list.show();
+    });
+});
+$(document).on('click', '.suggestion-item', function () {
+    $('#taxonomySearchInput').val($(this).text());
+    $('#searchSuggestions').hide();
+    $('#taxonomySearchForm').submit();
+});
+$(document).click(function (e) {
+    if (!$(e.target).closest('.search-bar-wrapper').length) {
+        $('#searchSuggestions').hide();
+    }
+});
+</script>
+}

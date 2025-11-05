@@ -1,0 +1,120 @@
+@page
+@model PlantInfo.Pages.Enduser.Search.SearchByDescriptionModel
+@{
+    ViewData["Title"] = "Tìm cây theo mô tả";
+}
+
+<link rel="stylesheet" href="~/css/enduser-style.css" />
+
+<div class="container py-5">
+    <h2 class="text-center text-primary mb-4">Tìm Kiếm Cây Trồng Theo Mô Tả</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form id="searchDescriptionForm" method="post">
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">Nhập các đặc điểm của cây bạn muốn tìm (ví dụ: "cây thân gỗ, lá nhỏ, hoa màu đỏ 5 cánh, ưa nắng"):</label>
+                            <textarea asp-for="Description" class="form-control" rows="5" placeholder="Mô tả của bạn..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-search me-2"></i> Tìm kiếm với AI
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.SearchResult != null)
+    {
+        <hr class="my-5" />
+        <h3 class="text-center text-primary mb-4">Gợi ý từ AI</h3>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                 <div class="p-3 bg-light rounded border">
+                    @Html.Raw(Model.SearchResult)
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Modal loading (tái sử dụng từ trang Identify) -->
+<div class="modal fade" id="analysisModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title"><i class="fas fa-brain me-2"></i> AI đang suy nghĩ...</h5>
+            </div>
+            <div class="modal-body text-center">
+                <div class="spinner-border text-info" role="status" style="width: 3rem; height: 3rem;"></div>
+                <p class="mt-3">Vui lòng chờ trong khi AI tìm kiếm các loại cây phù hợp...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    // Kịch bản hiển thị modal loading khi submit form
+    document.addEventListener('DOMContentLoaded', function () {
+        // Log 1: Ghi log ngay khi trang đã tải xong và script bắt đầu chạy.
+        console.log("SCRIPT: Trang đã tải xong (DOMContentLoaded). Bắt đầu tìm kiếm form.");
+
+        const searchForm = document.getElementById('searchDescriptionForm');
+        
+        // Kiểm tra xem form có tồn tại trên trang không
+        if (searchForm) {
+            // Log 2: Xác nhận đã tìm thấy form và chuẩn bị gán sự kiện.
+            console.log("SCRIPT: Đã tìm thấy form với id 'searchDescriptionForm'. Chuẩn bị gán sự kiện 'submit'.");
+
+            searchForm.addEventListener('submit', function (event) {
+                // Log 3: Sự kiện quan trọng nhất, khi người dùng nhấn nút submit.
+                // Sử dụng %c để tạo style cho log, giúp nó nổi bật hơn.
+                console.log("%cFORM EVENT: Người dùng đã nhấn submit!", "color: blue; font-weight: bold; font-size: 14px;");
+
+                // Log 4: Kiểm tra tính hợp lệ của form (ví dụ: trường textarea có được điền không).
+                console.log("FORM EVENT: Đang kiểm tra tính hợp lệ của form bằng checkValidity()...");
+                
+                if (searchForm.checkValidity()) {
+                    // Log 5: Nếu form hợp lệ, tiếp tục xử lý.
+                    console.log("FORM EVENT: Form hợp lệ (checkValidity() returned true). Bắt đầu xử lý giao diện loading.");
+
+                    // Khởi tạo và hiển thị modal
+                    const analysisModal = new bootstrap.Modal(document.getElementById('analysisModal'));
+                    console.log("UI: Đã khởi tạo đối tượng Modal của Bootstrap.");
+                    
+                    analysisModal.show();
+                    console.log("UI: Đã gọi lệnh analysisModal.show() để hiển thị modal.");
+
+                    // Vô hiệu hóa nút submit để tránh nhấn nhiều lần
+                    const submitButton = searchForm.querySelector('button[type="submit"]');
+                    if (submitButton) {
+                        console.log("UI: Đã tìm thấy nút submit. Chuẩn bị vô hiệu hóa.");
+                        submitButton.disabled = true;
+                        submitButton.innerHTML = `<span class="spinner-border spinner-border-sm"></span> Đang tìm kiếm...`;
+                        console.log("UI: Đã vô hiệu hóa và thay đổi nội dung nút submit.");
+                    } else {
+                        console.warn("UI WARNING: Không tìm thấy nút submit bên trong form.");
+                    }
+
+                    // Log 6: Thông báo quan trọng cuối cùng từ script này.
+                    console.log("%cSCRIPT: Xử lý phía client đã hoàn tất. Trình duyệt bây giờ sẽ gửi request (post-back) đến server. Sẽ không có thêm log nào từ script này cho đến khi trang mới được tải.", "color: green; font-weight: bold;");
+
+                } else {
+                    // Log 7: Nếu form không hợp lệ, ghi log cảnh báo.
+                    console.warn("FORM EVENT: Form không hợp lệ (checkValidity() returned false). Trình duyệt sẽ tự động chặn submit và hiển thị thông báo lỗi validation.");
+                }
+                
+                // Dòng event.preventDefault() không có ở đây, có nghĩa là form sẽ được submit theo cách truyền thống.
+            });
+        } else {
+            // Log 8: Nếu không tìm thấy form, báo lỗi.
+            console.error("SCRIPT ERROR: Không tìm thấy form với id 'searchDescriptionForm' trên trang.");
+        }
+    });
+</script>
+}

@@ -1,0 +1,161 @@
+/* Tổng quan */
+.card.text-center {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.card .h2 {
+  margin-bottom: 0.2rem;
+}
+
+.dashboard-stat .h2 i {
+  font-size: 1.6rem;
+  vertical-align: middle;
+  color: #1976d2; /* Xanh dương */
+}
+.dashboard-stat .h2 span {
+  vertical-align: middle;
+}
+
+.dashboard-stat {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border-width: 2px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.09); /* Xanh dương */
+  background: #fff;
+  transition: box-shadow 0.2s;
+  border: 1.5px solid #ececec;
+}
+
+.dashboard-stat:hover {
+  box-shadow: 0 4px 16px rgba(33, 150, 243, 0.18);
+}
+
+.dashboard-stat .h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+  letter-spacing: 1px;
+  color: #1976d2; /* Đổi sang xanh dương */
+}
+
+.dashboard-stat .small,
+.dashboard-stat .icon-blue {
+  color: #1976d2;
+  font-weight: 500;
+}
+
+.dashboard-stat .h2 i {
+  font-size: 1.4em;
+  vertical-align: middle;
+}
+
+.dashboard-stat .h2 span {
+  vertical-align: middle;
+}
+
+/* Card đẹp, bo góc, bóng nhẹ */
+.card {
+  border-radius: 1rem;
+  border: none;
+  background: linear-gradient(135deg, #f5f6fa 70%, #e0e3e6 100%);
+  box-shadow: 0 3px 24px rgba(33, 150, 243, 0.08),
+    0 1.5px 8px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s;
+}
+.card:hover {
+  box-shadow: 0 6px 32px rgba(33, 150, 243, 0.15), 0 3px 12px rgba(0, 0, 0, 0.11);
+}
+
+/* Header card nổi bật */
+.card-header {
+  background: none;
+  border-bottom: 1px solid #e0e3e6;
+  font-size: 1.1rem;
+  color: #1976d2; /* Xanh dương chủ đạo dashboard */
+  letter-spacing: 0.5px;
+}
+
+/* Card-body đẹp, dịu mắt, bo góc */
+.card-body {
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 12px rgba(33, 150, 243, 0.04);
+  padding: 1rem;
+}
+
+/* Canvas chart bo góc, bóng nhẹ, nền trắng dịu */
+.card-body canvas {
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 12px rgba(33, 150, 243, 0.07);
+  padding: 10px;
+  margin-top: 10px;
+  border: 1px solid #ececec;
+}
+
+/* Modal drill-down đẹp */
+.modal-content {
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #fff 80%, #f5f6fa 100%);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.1);
+}
+#drillContent .table {
+  background: #f5f6fa;
+  border-radius: 0.5rem;
+}
+
+/* Nút bấm tròn, bóng nhẹ, hiệu ứng hover */
+.btn-primary,
+.btn-outline-primary {
+  border-radius: 2rem;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.08);
+  transition: background 0.18s, box-shadow 0.18s;
+}
+.btn-primary:hover,
+.btn-outline-primary:hover {
+  box-shadow: 0 4px 16px rgba(33, 150, 243, 0.14);
+}
+
+/* Tiêu đề Dashboard nổi bật */
+h2.text-primary {
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin-bottom: 0;
+  color: #1976d2;
+}
+
+/* Bảng table trong modal, card */
+.table thead th {
+  background: #e0e3e6;
+  font-weight: 600;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+.table-striped tbody tr:nth-of-type(odd) {
+  background: #f5f6fa;
+}
+
+/* Responsive: bo góc nhỏ hơn, nút nhỏ hơn trên mobile, không ảnh hưởng layout */
+@media (max-width: 767px) {
+  .card-body {
+    padding: 0.5rem;
+  }
+  .card {
+    border-radius: 0.5rem;
+  }
+  .modal-content {
+    border-radius: 0.5rem;
+  }
+  .btn-primary,
+  .btn-outline-primary {
+    border-radius: 1rem;
+  }
+}

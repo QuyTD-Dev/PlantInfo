@@ -1,0 +1,101 @@
+@page "{id:int}"
+@model PlantInfo.Pages.Admin.Plants.EditModel
+@{
+    ViewData["Title"] = "Edit Plant";
+    Layout = "_AdminLayout";
+}
+
+<h1 class="mb-4"><i class="fas fa-pen me-2"></i>Edit Plant</h1>
+
+<partial name="_PlantFormPartial" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            // Khởi tạo Select2 với search luôn bật và ẩn gợi ý khi chưa gõ
+            $('.select2').select2({
+                tags: true,
+                placeholder: "Select or add options",
+                width: '100%',
+                minimumInputLength: 1 // ẩn gợi ý khi chưa gõ
+            });
+
+            // Hàm lọc option theo input search riêng
+            function bindSearch(inputId, selectId) {
+                $('#' + inputId).on('keyup', function () {
+                    var term = $(this).val().toLowerCase();
+                    $("#" + selectId + " option").each(function () {
+                        $(this).toggle($(this).text().toLowerCase().indexOf(term) > -1);
+                    });
+                });
+            }
+
+            bindSearch('searchCategories', 'categoriesSelect');
+            bindSearch('searchTags', 'tagsSelect');
+            bindSearch('searchDiseases', 'diseasesSelect');
+
+            // Thêm Care Instruction mới
+            @* document.getElementById('addCareInstruction').addEventListener('click', function () {
+                var container = document.getElementById('careInstructions');
+                var index = container.querySelectorAll('input').length;
+                var row = document.createElement('div');
+                row.className = 'row g-2 mb-2';
+                row.innerHTML = `
+                        <div class="col-md-12">
+                            <input type="text" name="CareInstructions[${index}].Content" class="form-control" placeholder="Instruction content" />
+                        </div>`;
+                container.appendChild(row);
+            }); *@
+
+            // Thêm Image URL mới
+            document.getElementById('addImageUrl').addEventListener('click', function () {
+                var container = document.getElementById('imageUrls');
+                var index = container.querySelectorAll('input').length;
+                var row = document.createElement('div');
+                row.className = 'row g-2 mb-2';
+                row.innerHTML = `
+                        <div class="col-md-12">
+                            <input type="text" name="ImageUrls[${index}]" class="form-control" placeholder="https://example.com/image.jpg" />
+                        </div>`;
+                container.appendChild(row);
+            });
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            function reIndexCareInstructions() {
+                $('#careInstructions .care-row').each(function (idx, row) {
+                    $(row).find('input').attr('name', `CareInstructions[${idx}].Content`);
+                });
+            }
+
+            // Thêm dòng mới
+            $('#addCareInstruction').on('click', function () {
+                var container = $('#careInstructions');
+                var idx = container.find('.care-row').length;
+                var row = $(`
+                    <div class="row g-2 mb-2 care-row">
+                        <div class="col-md-11">
+                            <input type="text" name="CareInstructions[${idx}].Content" class="form-control" placeholder="Instruction content" />
+                        </div>
+                        <div class="col-md-1 d-flex align-items-center">
+                            <button type="button" class="btn btn-sm btn-danger remove-care">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                        `);
+                container.append(row);
+                // Không cần re-index vì vừa thêm cuối
+            });
+
+            // Xóa dòng
+            $('#careInstructions').on('click', '.remove-care', function () {
+                $(this).closest('.care-row').remove();
+                reIndexCareInstructions();
+            });
+        });
+    </script>
+}

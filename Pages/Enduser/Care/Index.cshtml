@@ -1,0 +1,178 @@
+@* @page
+@model PlantInfo.Pages.Enduser.Care.IndexModel
+@{
+    ViewData["Title"] = "Hướng dẫn chăm sóc cây";
+}
+<link rel="stylesheet" href="~/css/enduser-care.css" />
+
+<div class="container py-5">
+    <h2 class="text-center text-success mb-4">Hướng dẫn chăm sóc cây trồng</h2>
+
+    <!-- Thanh tìm kiếm có gợi ý -->
+    <form method="get" class="row g-3 mb-4" id="careSearchForm">
+        <div class="col-md-10 position-relative">
+            <input type="text" name="keyword" class="form-control" id="careSearchInput"
+                   placeholder="Tìm cây..." autocomplete="off" value="@Model.Keyword" />
+            <ul class="list-group position-absolute" id="searchSuggestions"
+                style="z-index: 2; display: none; max-height: 200px; overflow-y: auto; width: 100%;"></ul>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-success">Tìm kiếm</button>
+        </div>
+    </form>
+
+    <!-- Container cho partial AJAX -->
+    <div id="careListContainer">
+        @await Html.PartialAsync("_CareListPartial", Model)
+    </div>
+</div>
+
+@section Scripts {
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).on('click', '.care-page-link', function (e) {
+    e.preventDefault();
+    const url = $(this).attr('href');
+    $.get('/Enduser/Care?handler=CareListPartial&' + url.split('?')[1], function (html) {
+        $('#careListContainer').html(html);
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu trang!');
+    });
+});
+
+$('#careSearchForm').on('submit', function(e) {
+    e.preventDefault();
+    const query = $(this).serialize();
+    $.get('/Enduser/Care?handler=CareListPartial&' + query, function (html) {
+        $('#careListContainer').html(html);
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu!');
+    });
+});
+
+// Autocomplete gợi ý
+$('#careSearchInput').on('input', function () {
+    const val = $(this).val();
+    if (val.length < 1) {
+        $('#searchSuggestions').hide();
+        return;
+    }
+    $.get('/Enduser/Care?handler=Suggestions&query=' + encodeURIComponent(val), function (data) {
+        const list = $('#searchSuggestions');
+        list.empty();
+        if (data.length === 0) {
+            list.hide();
+            return;
+        }
+        data.forEach(function (item) {
+            list.append('<li class="list-group-item suggestion-item" style="cursor:pointer;">' + item + '</li>');
+        });
+        list.show();
+    });
+});
+$(document).on('click', '.suggestion-item', function () {
+    $('#careSearchInput').val($(this).text());
+    $('#searchSuggestions').hide();
+});
+$(document).click(function (e) {
+    if (!$(e.target).closest('#careSearchInput').length) {
+        $('#searchSuggestions').hide();
+    }
+});
+</script>
+} *@
+
+@page
+@model PlantInfo.Pages.Enduser.Care.IndexModel
+@{
+    ViewData["Title"] = "Hướng dẫn chăm sóc cây";
+    @* Layout = "_EndUserLayout"; *@
+}
+<link rel="stylesheet" href="~/css/enduser-style.css" />
+<link rel="stylesheet" href="~/css/enduser-care.css" />
+@* Thêm Google Fonts vào đây hoặc trong _EndUserLayout.cshtml *@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+
+<div class="container py-5">
+    <h1 class="page-header">Hướng dẫn chăm sóc cây trồng</h1>
+
+    <!-- Thanh tìm kiếm được bọc trong wrapper mới -->
+    <div class="search-bar-wrapper">
+        <form method="get" class="row g-3 align-items-center" id="careSearchForm">
+            <div class="col-md-10 position-relative">
+                <input type="text" name="keyword" class="form-control" id="careSearchInput"
+                       placeholder="Tìm kiếm theo tên khoa học hoặc tên thường gọi..." autocomplete="off" value="@Model.Keyword" />
+                <ul class="list-group position-absolute w-100" id="searchSuggestions"
+                    style="z-index: 1000; display: none; max-height: 250px; overflow-y: auto;"></ul>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Container cho partial AJAX -->
+    <div id="careListContainer">
+        @await Html.PartialAsync("_CareListPartial", Model)
+    </div>
+</div>
+
+@section Scripts {
+@* Giữ nguyên phần Scripts của bạn, nó đã hoạt động tốt *@
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).on('click', '.care-page-link', function (e) {
+    e.preventDefault();
+    const url = $(this).attr('href');
+    $.get('/Enduser/Care?handler=CareListPartial&' + url.split('?')[1], function (html) {
+        $('#careListContainer').html(html);
+        $('html, body').animate({ scrollTop: $('#careListContainer').offset().top - 20 }, 'smooth');
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu trang!');
+    });
+});
+
+$('#careSearchForm').on('submit', function(e) {
+    e.preventDefault();
+    const query = $(this).serialize();
+    $.get('/Enduser/Care?handler=CareListPartial&' + query, function (html) {
+        $('#careListContainer').html(html);
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu!');
+    });
+});
+
+$('#careSearchInput').on('input', function () {
+    const val = $(this).val();
+    if (val.length < 1) {
+        $('#searchSuggestions').hide();
+        return;
+    }
+    $.get('/Enduser/Care?handler=Suggestions&query=' + encodeURIComponent(val), function (data) {
+        const list = $('#searchSuggestions');
+        list.empty();
+        if (data.length === 0) {
+            list.hide();
+            return;
+        }
+        data.forEach(function (item) {
+            list.append('<li class="list-group-item suggestion-item" style="cursor:pointer;">' + item + '</li>');
+        });
+        list.show();
+    });
+});
+$(document).on('click', '.suggestion-item', function () {
+    $('#careSearchInput').val($(this).text());
+    $('#searchSuggestions').hide();
+    $('#careSearchForm').submit(); // Tự động tìm kiếm khi chọn gợi ý
+});
+$(document).click(function (e) {
+    if (!$(e.target).closest('.search-bar-wrapper').length) {
+        $('#searchSuggestions').hide();
+    }
+});
+</script>
+}

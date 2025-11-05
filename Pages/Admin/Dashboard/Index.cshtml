@@ -1,0 +1,678 @@
+@page
+@model PlantInfo.Pages.Admin.Dashboard.IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<link rel="stylesheet" href="/css/admin-dashboard.css">
+<div class="container py-4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- 4 chỉ số quan trọng -->
+    <div class="row mb-4 g-3">
+        <div class="col-md-3">
+            <div class="card text-center border-primary dashboard-stat" data-drill="plants" style="cursor:pointer;">
+                <div class="card-body">
+                    <div class="h2 fw-bold">
+                        <i class="fas fa-seedling me-2 "></i>
+                        <span id="totalPlants"></span>
+                    </div>
+                    <div class="small text-blue">Tổng cây trồng</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center border-primary dashboard-stat" data-drill="activePlants"
+                style="cursor:pointer;">
+                <div class="card-body">
+                    <div class="h2 fw-bold">
+                        <i class="fas fa-leaf me-2"></i>
+                        <span id="totalActivePlants"></span>
+                    </div>
+                    <div class="small text-blue">Cây đang hoạt động</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center border-primary dashboard-stat" data-drill="categories" style="cursor:pointer;">
+                <div class="card-body">
+                    <div class="h2 fw-bold">
+                        <i class="fas fa-list me-2 "></i>
+                        <span id="totalCategories"></span>
+                    </div>
+                    <div class="small text-blue">Danh mục cây</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center border-primary dashboard-stat" data-drill="users" style="cursor:pointer;">
+                <div class="card-body">
+                    <div class="h2 fw-bold">
+                        <i class="fas fa-users me-2 "></i>
+                        <span id="totalUsers"></span>
+                    </div>
+                    <div class="small text-blue">Người dùng</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Các mục khác trong moreStats -->
+    <div class="mb-4">
+        <button class="btn btn-outline-success mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#moreStats"
+            aria-expanded="false" aria-controls="moreStats">
+            Thông số khác
+        </button>
+        <div class="collapse" id="moreStats">
+            <div class="card card-body">
+                <div class="row g-3">
+                    <div class="col-md-2">
+                        <div class="card text-center border-primary dashboard-stat" data-drill="tags"
+                            style="cursor:pointer;">
+                            <div class="card-body">
+                                <div class="h2 fw-bold">
+                                    <i class="fas fa-tags me-2 "></i>
+                                    <span id="totalTags"></span>
+                                </div>
+                                <div class="small text-blue">Tag</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card text-center border-primary dashboard-stat" data-drill="diseases"
+                            style="cursor:pointer;">
+                            <div class="card-body">
+                                <div class="h2 fw-bold">
+                                    <i class="fas fa-bug me-2 "></i>
+                                    <span id="totalDiseases"></span>
+                                </div>
+                                <div class="small text-blue">Bệnh cây</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card text-center border-primary dashboard-stat" data-drill="growthTypes"
+                            style="cursor:pointer;">
+                            <div class="card-body">
+                                <div class="h2 fw-bold">
+                                    <i class="fas fa-chart-line me-2 "></i>
+                                    <span id="totalGrowthTypes"></span>
+                                </div>
+                                <div class="small text-blue">Loại sinh trưởng</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card text-center border-primary dashboard-stat" data-drill="careInstructions"
+                            style="cursor:pointer;">
+                            <div class="card-body">
+                                <div class="h2 fw-bold">
+                                    <i class="fas fa-hands-helping me-2 "></i>
+                                    <span id="totalCareInstructions"></span>
+                                </div>
+                                <div class="small text-blue">Hướng dẫn chăm sóc</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card text-center border-primary dashboard-stat" data-drill="favorites"
+                            style="cursor:pointer;">
+                            <div class="card-body">
+                                <div class="h2 fw-bold">
+                                    <i class="fas fa-heart me-2 "></i>
+                                    <span id="totalFavorites"></span>
+                                </div>
+                                <div class="small text-blue">Lượt yêu thích</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card text-center border-primary dashboard-stat" data-drill="comments"
+                            style="cursor:pointer;">
+                            <div class="card-body">
+                                <div class="h2 fw-bold">
+                                    <i class="fas fa-comments me-2 "></i>
+                                    <span id="totalComments"></span>
+                                </div>
+                                <div class="small text-blue">Bình luận</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card text-center border-primary dashboard-stat" data-drill="plantImages"
+                            style="cursor:pointer;">
+                            <div class="card-body">
+                                <div class="h2 fw-bold">
+                                    <i class="fas fa-image me-2 "></i>
+                                    <span id="totalPlantImages"></span>
+                                </div>
+                                <div class="small text-blue">Hình ảnh cây</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card text-center border-primary dashboard-stat" data-drill="reportConfigs"
+                            style="cursor:pointer;">
+                            <div class="card-body">
+                                <div class="h2 fw-bold">
+                                    <i class="fas fa-file-alt me-2 "></i>
+                                    <span id="totalReportConfigs"></span>
+                                </div>
+                                <div class="small text-blue">Cấu hình báo cáo</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card text-center border-primary dashboard-stat" data-drill="auditLogs"
+                            style="cursor:pointer;">
+                            <div class="card-body">
+                                <div class="h2 fw-bold">
+                                    <i class="fas fa-clipboard-check me-2 "></i>
+                                    <span id="totalAuditLogs"></span>
+                                </div>
+                                <div class="small text-blue">Số truy vết</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card text-center border-primary dashboard-stat" data-drill="searchHistory"
+                            style="cursor:pointer;">
+                            <div class="card-body">
+                                <div class="h2 fw-bold">
+                                    <i class="fas fa-search me-2 "></i>
+                                    <span id="totalSearchHistory"></span>
+                                </div>
+                                <div class="small text-blue">Lượt tìm kiếm</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-success">Dashboard</h2>
+        <div>
+            <input type="date" id="fromDate" class="form-control d-inline-block" style="width: 180px;" />
+            <input type="date" id="toDate" class="form-control d-inline-block ms-2" style="width: 180px;" />
+            <button id="btnRefresh" class="btn btn-outline-success ms-2">Làm mới</button>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header fw-bold">Top cây được yêu thích</div>
+                <div class="card-body">
+                    <canvas id="chartFavorites"></canvas>
+                    <button class="btn btn-success mt-2 btnExportChartPdf" data-chart="chartFavorites">Xuất PDF</button>
+                    <button class="btn btn-info mt-2 btn-analyze-chart" data-chart="chartFavorites">
+                        <i class="fas fa-brain me-1"></i> Phân tích AI
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header fw-bold">Top cây có nhiều bình luận</div>
+                <div class="card-body">
+                    <canvas id="chartComments"></canvas>
+                    <button class="btn btn-success mt-2 btnExportChartPdf" data-chart="chartComments">Xuất PDF</button>
+                    <button class="btn btn-info mt-2 btn-analyze-chart" data-chart="chartComments">
+                        <i class="fas fa-brain me-1"></i> Phân tích AI
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header fw-bold">Từ khóa tìm kiếm phổ biến</div>
+                <div class="card-body">
+                    <canvas id="chartKeywords"></canvas>
+                    <button class="btn btn-success mt-2 btnExportChartPdf" data-chart="chartKeywords">Xuất PDF</button>
+                    <button class="btn btn-info mt-2 btn-analyze-chart" data-chart="chartKeywords">
+                        <i class="fas fa-brain me-1"></i> Phân tích AI
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header fw-bold">Số cây tạo mới theo ngày</div>
+                <div class="card-body">
+                    <canvas id="chartCreated"></canvas>
+                    <button class="btn btn-success mt-2 btnExportChartPdf" data-chart="chartCreated">Xuất PDF</button>
+                    <button class="btn btn-info mt-2 btn-analyze-chart" data-chart="chartCreated">
+                        <i class="fas fa-brain me-1"></i> Phân tích AI
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header fw-bold">Điểm đánh giá trung bình theo cây</div>
+                <div class="card-body">
+                    <canvas id="chartAvgRating"></canvas>
+                    <button class="btn btn-success mt-2 btnExportChartPdf" data-chart="chartAvgRating">Xuất PDF</button>
+                    <button class="btn btn-info mt-2 btn-analyze-chart" data-chart="chartAvgRating">
+                        <i class="fas fa-brain me-1"></i> Phân tích AI
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal drill-down -->
+    <div class="modal fade" id="drillModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 id="drillTitle" class="modal-title">Chi tiết</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="drillContent"></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- THÊM MODAL MỚI NÀY VÀO CUỐI FILE, GẦN drillModal -->
+    <div class="modal fade" id="analysisModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 id="analysisTitle" class="modal-title">
+                        <i class="fas fa-brain me-2"></i> Phân tích từ AI
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="analysisContent">
+                        <div class="text-center">
+                            <div class="spinner-border text-info" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">AI đang phân tích dữ liệu, vui lòng chờ...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let charts = {};
+        function buildBarChart(ctxId, labels, data, color = '#28a745') {
+            const ctx = document.getElementById(ctxId);
+            if (charts[ctxId]) charts[ctxId].destroy();
+            charts[ctxId] = new Chart(ctx, {
+                type: 'bar',
+                data: { labels, datasets: [{ data, backgroundColor: color }] },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false }, tooltip: { enabled: true } },
+                    onClick: (evt, elements) => handleChartClick(ctxId, labels, elements)
+                }
+            });
+        }
+        function buildLineChart(ctxId, labels, data, color = '#007bff') {
+            const ctx = document.getElementById(ctxId);
+            if (charts[ctxId]) charts[ctxId].destroy();
+            charts[ctxId] = new Chart(ctx, {
+                type: 'line',
+                data: { labels, datasets: [{ data, borderColor: color, tension: .2 }] },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false }, tooltip: { enabled: true } },
+                    onClick: (evt, elements) => handleChartClick(ctxId, labels, elements)
+                }
+            });
+        }
+
+        async function loadDashboard() {
+            const from = document.getElementById('fromDate').value;
+            const to = document.getElementById('toDate').value;
+            const res = await fetch(`/Admin/Dashboard/Index?handler=Summary&from=${from}&to=${to}`);
+            const dto = await res.json();
+
+
+            // Render các thông số tổng quan
+            document.getElementById('totalPlants').innerText = dto.totalPlants;
+            document.getElementById('totalActivePlants').innerText = dto.totalActivePlants;
+            document.getElementById('totalGrowthTypes').innerText = dto.totalGrowthTypes;
+            document.getElementById('totalCategories').innerText = dto.totalCategories;
+            document.getElementById('totalTags').innerText = dto.totalTags;
+            document.getElementById('totalDiseases').innerText = dto.totalDiseases;
+            document.getElementById('totalCareInstructions').innerText = dto.totalCareInstructions;
+            document.getElementById('totalUsers').innerText = dto.totalUsers;
+            document.getElementById('totalFavorites').innerText = dto.totalFavorites;
+            document.getElementById('totalComments').innerText = dto.totalComments;
+            document.getElementById('totalPlantImages').innerText = dto.totalPlantImages;
+            document.getElementById('totalReportConfigs').innerText = dto.totalReportConfigs;
+            document.getElementById('totalAuditLogs').innerText = dto.totalAuditLogs;
+            document.getElementById('totalSearchHistory').innerText = dto.totalSearchHistory;
+
+            buildBarChart('chartFavorites', dto.topFavoritePlantLabels, dto.topFavoritePlantValues, '#ff6384');
+            buildBarChart('chartComments', dto.topCommentedPlantLabels, dto.topCommentedPlantValues, '#36a2eb');
+            buildBarChart('chartKeywords', dto.topSearchKeywords, dto.topSearchCounts, '#ffc107');
+            buildLineChart('chartCreated', dto.createdDates, dto.createdCounts, '#28a745');
+            buildBarChart('chartAvgRating', dto.avgRatingPlantLabels, dto.avgRatingValues, '#6f42c1');
+        }
+
+        async function handleChartClick(ctxId, labels, elements) {
+            if (!elements.length) return;
+            const idx = elements[0].index;
+            const label = labels[idx];
+            let title = '';
+            let html = '';
+
+            if (ctxId === 'chartFavorites' || ctxId === 'chartComments' || ctxId === 'chartAvgRating') {
+                const res = await fetch(`/Admin/Dashboard/Index?handler=PlantIdByName&name=${encodeURIComponent(label)}`);
+                const { plantId } = await res.json();
+
+                if (ctxId === 'chartFavorites') {
+                    title = `Yêu thích - ${label}`;
+                    const rows = await (await fetch(`/Admin/Dashboard/Index?handler=FavoritesByPlant&plantId=${plantId}`)).json();
+                    html = renderTable(rows, ['userName', 'createdAt']);
+                } else {
+                    title = `Bình luận - ${label}`;
+                    const rows = await (await fetch(`/Admin/Dashboard/Index?handler=CommentsByPlant&plantId=${plantId}`)).json();
+                    html = renderTable(rows, ['userName', 'rating', 'content', 'createdAt']);
+                }
+            } else if (ctxId === 'chartKeywords') {
+                title = `Tìm kiếm - "${label}"`;
+                const rows = await (await fetch(`/Admin/Dashboard/Index?handler=SearchesByKeyword&keyword=${encodeURIComponent(label)}`)).json();
+                html = renderTable(rows, ['userName', 'keyword', 'searchedAt']);
+            } else if (ctxId === 'chartCreated') {
+                title = `Cây tạo ngày ${label}`;
+                const rows = await (await fetch(`/Admin/Dashboard/Index?handler=PlantsByDay&day=${encodeURIComponent(label)}`)).json();
+                html = renderTable(rows, ['commonName', 'scientificName', 'createdAt']);
+            }
+
+            document.getElementById('drillTitle').innerText = title;
+            document.getElementById('drillContent').innerHTML = html;
+            new bootstrap.Modal(document.getElementById('drillModal')).show();
+        }
+
+        function renderTable(rows, cols) {
+            if (!rows?.length) return '<p class="text-muted">Không có dữ liệu.</p>';
+            const thead = '<thead><tr>' + cols.map(c => `<th class="text-capitalize">${c}</th>`).join('') + '</tr></thead>';
+            const tbody = '<tbody>' + rows.map(r => '<tr>' + cols.map(c => `<td>${r[c] ?? ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+            return `<div class="table-responsive"><table class="table table-sm table-striped">${thead}${tbody}</table></div>`;
+        }
+
+        document.getElementById('btnRefresh').addEventListener('click', loadDashboard);
+
+        // Sự kiện xuất PDF riêng từng biểu đồ
+        document.querySelectorAll('.btnExportChartPdf').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const chartId = btn.getAttribute('data-chart');
+                const chart = charts[chartId];
+                const imageBase64 = chart.toBase64Image();
+
+                // Dữ liệu bảng cho từng chart
+                let tableCols = [];
+                let tableData = [];
+                switch (chartId) {
+                    case 'chartFavorites':
+                        tableCols = ['Tên cây', 'Số lượt yêu thích'];
+                        tableData = chart.data.labels.map((label, i) => ({
+                            label, value: chart.data.datasets[0].data[i]
+                        }));
+                        break;
+                    case 'chartComments':
+                        tableCols = ['Tên cây', 'Số lượt bình luận'];
+                        tableData = chart.data.labels.map((label, i) => ({
+                            label, value: chart.data.datasets[0].data[i]
+                        }));
+                        break;
+                    case 'chartKeywords':
+                        tableCols = ['Từ khóa', 'Số lượt tìm kiếm'];
+                        tableData = chart.data.labels.map((label, i) => ({
+                            label, value: chart.data.datasets[0].data[i]
+                        }));
+                        break;
+                    case 'chartCreated':
+                        tableCols = ['Ngày', 'Số cây tạo mới'];
+                        tableData = chart.data.labels.map((label, i) => ({
+                            label, value: chart.data.datasets[0].data[i]
+                        }));
+                        break;
+                    case 'chartAvgRating':
+                        tableCols = ['Tên cây', 'Điểm trung bình'];
+                        tableData = chart.data.labels.map((label, i) => ({
+                            label, value: chart.data.datasets[0].data[i]
+                        }));
+                        break;
+                }
+                const payload = {
+                    ChartId: chartId,
+                    ImageBase64: imageBase64,
+                    TableCols: tableCols,
+                    TableData: chart.data.labels.map((label, i) => ({
+                        Name: label,
+                        Value: chart.data.datasets[0].data[i]
+                    }))
+                };
+                console.log("Export single chart PDF payload:", JSON.stringify(payload, null, 2));
+
+                console.log("Export single chart PDF payload:", payload);
+
+                const res = await fetch('/Admin/Dashboard/Index?handler=ExportChartPdf', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = chartId + '.pdf'; a.click();
+                URL.revokeObjectURL(url);
+            });
+        });
+
+        // Init default range (last 30 days)
+        (() => {
+            const to = new Date();
+            const from = new Date(); from.setDate(to.getDate() - 30);
+            document.getElementById('toDate').value = to.toISOString().slice(0, 10);
+            document.getElementById('fromDate').value = from.toISOString().slice(0, 10);
+            loadDashboard();
+        })();
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.dashboard-stat[data-drill]').forEach(function (card) {
+                card.addEventListener('click', async function () {
+                    const type = card.getAttribute('data-drill');
+                    let modalTitle = '';
+                    let modalBody = '<p class="text-center text-muted">Đang tải dữ liệu...</p>';
+                    document.getElementById('drillTitle').innerText = 'Đang tải...';
+                    document.getElementById('drillContent').innerHTML = modalBody;
+
+                    let url = '';
+                    let res, data;
+
+                    switch (type) {
+                        case 'plants':
+                            modalTitle = 'Danh sách cây trồng';
+                            url = `/Admin/Dashboard/Index?handler=PlantsSummary`;
+                            break;
+                        case 'activePlants':
+                            modalTitle = 'Cây đang hoạt động';
+                            url = `/Admin/Dashboard/Index?handler=ActivePlantsSummary`;
+                            break;
+                        case 'categories':
+                            modalTitle = 'Danh mục cây';
+                            url = `/Admin/Dashboard/Index?handler=CategoriesSummary`;
+                            break;
+                        case 'users':
+                            modalTitle = 'Người dùng';
+                            url = `/Admin/Dashboard/Index?handler=UsersSummary`;
+                            break;
+                        case 'tags':
+                            modalTitle = 'Tag';
+                            url = `/Admin/Dashboard/Index?handler=TagsSummary`;
+                            break;
+                        case 'diseases':
+                            modalTitle = 'Bệnh cây';
+                            url = `/Admin/Dashboard/Index?handler=DiseasesSummary`;
+                            break;
+                        case 'growthTypes':
+                            modalTitle = 'Loại sinh trưởng';
+                            url = `/Admin/Dashboard/Index?handler=GrowthTypesSummary`;
+                            break;
+                        case 'careInstructions':
+                            modalTitle = 'Hướng dẫn chăm sóc';
+                            url = `/Admin/Dashboard/Index?handler=CareInstructionsSummary`;
+                            break;
+                        case 'favorites':
+                            modalTitle = 'Lượt yêu thích';
+                            url = `/Admin/Dashboard/Index?handler=FavoritesSummary`;
+                            break;
+                        case 'comments':
+                            modalTitle = 'Bình luận';
+                            url = `/Admin/Dashboard/Index?handler=CommentsSummary`;
+                            break;
+                        case 'plantImages':
+                            modalTitle = 'Hình ảnh cây';
+                            url = `/Admin/Dashboard/Index?handler=PlantImagesSummary`;
+                            break;
+                        case 'reportConfigs':
+                            modalTitle = 'Cấu hình báo cáo';
+                            url = `/Admin/Dashboard/Index?handler=ReportConfigsSummary`;
+                            break;
+                        case 'auditLogs':
+                            modalTitle = 'Số truy vết';
+                            url = `/Admin/Dashboard/Index?handler=AuditLogsSummary`;
+                            break;
+                        case 'searchHistory':
+                            modalTitle = 'Lượt tìm kiếm';
+                            url = `/Admin/Dashboard/Index?handler=SearchHistorySummary`;
+                            break;
+                        default:
+                            modalTitle = card.querySelector('.small').innerText;
+                            modalBody = `<div class="fs-1 text-center">${card.querySelector('span').innerText}</div>`;
+                    }
+
+                    // Nếu là mục tổng quan có API, gọi lấy dữ liệu và hiển thị bảng
+                    if (url) {
+                        try {
+                            res = await fetch(url);
+                            data = await res.json();
+                            // Xác định cột cho từng mục
+                            const tableCols = {
+                                plants: ['commonName', 'scientificName', 'createdAt'],
+                                activePlants: ['commonName', 'scientificName', 'createdAt'],
+                                categories: ['name', 'description'],
+                                users: ['userName', 'email', 'createdAt'],
+                                tags: ['name', 'createdAt'],
+                                diseases: ['name', 'description'],
+                                growthTypes: ['name', 'description'],
+                                careInstructions: ['title', 'createdAt'],
+                                favorites: ['plantName', 'userName', 'createdAt'],
+                                comments: ['plantName', 'userName', 'content', 'createdAt'],
+                                plantImages: ['plantName', 'imageUrl', 'uploadedAt'],
+                                reportConfigs: ['name', 'createdAt'],
+                                auditLogs: ['action', 'userName', 'createdAt'],
+                                searchHistory: ['userName', 'keyword', 'searchedAt'],
+                            };
+                            modalBody = renderTable(data, tableCols[type] || Object.keys(data[0] || {}));
+                        } catch (e) {
+                            modalBody = `<p class="text-danger">Không thể tải dữ liệu chi tiết!</p>`;
+                        }
+                    }
+
+                    document.getElementById('drillTitle').innerText = modalTitle;
+                    document.getElementById('drillContent').innerHTML = modalBody;
+                    new bootstrap.Modal(document.getElementById('drillModal')).show();
+                });
+            });
+        });
+
+        function renderTable(rows, cols) {
+            if (!rows?.length) return '<p class="text-muted">Không có dữ liệu.</p>';
+            const thead = '<thead><tr>' + cols.map(c => `<th class="text-capitalize">${c}</th>`).join('') + '</tr></thead>';
+            const tbody = '<tbody>' + rows.map(r => '<tr>' + cols.map(c => `<td>${r[c] ?? ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+            return `<div class="table-responsive"><table class="table table-sm table-striped">${thead}${tbody}</table></div>`;
+        }
+    </script>
+
+    <script>
+        // Dán vào trong thẻ <script> hoặc trong $(document).ready()
+
+        document.querySelectorAll('.btn-analyze-chart').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                console.log("--- [FRONTEND] Nút 'Phân tích AI' đã được nhấn. ---");
+                const chartId = btn.getAttribute('data-chart');
+                const chart = charts[chartId];
+                const chartTitle = btn.closest('.card').querySelector('.card-header').innerText;
+
+                console.log(`[FRONTEND] Chuẩn bị phân tích cho biểu đồ ID: ${chartId}, Tiêu đề: ${chartTitle}`);
+
+                const analysisModal = new bootstrap.Modal(document.getElementById('analysisModal'));
+                const analysisContent = document.getElementById('analysisContent');
+
+                // Reset modal và hiển thị loading
+                document.getElementById('analysisTitle').innerText = `Phân tích AI cho: ${chartTitle}`;
+                analysisContent.innerHTML = `<div class="text-center"><div class="spinner-border text-info"></div><p class="mt-2">AI đang phân tích dữ liệu...</p></div>`;
+                analysisModal.show();
+
+                const payload = {
+                    ChartTitle: chartTitle,
+                    Labels: chart.data.labels,
+                    Values: chart.data.datasets[0].data
+                };
+                console.log("[FRONTEND] Dữ liệu gửi đi (payload):", JSON.stringify(payload, null, 2));
+
+                try {
+                    const requestUrl = '/Admin/Dashboard/Index?handler=AnalyzeData';
+                    console.log("[FRONTEND] Gửi yêu cầu POST đến URL:", requestUrl);
+
+                    const res = await fetch(requestUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            // Đảm bảo bạn có AntiforgeryToken trong form chính
+                            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    console.log(`[FRONTEND] Server trả về mã trạng thái: ${res.status}`);
+
+                    if (!res.ok) {
+                        // Ném lỗi để khối catch xử lý
+                        throw new Error(`Server responded with status ${res.status}. Body: ${await res.text()}`);
+                    }
+
+                    const result = await res.json();
+                    console.log("[FRONTEND] AJAX thành công! Dữ liệu nhận được:", result);
+
+                    // Chuyển đổi markdown cơ bản sang HTML
+                    let formattedResult = result.analysis
+                        .replace(/\*\*(.*?)\*\*/g, '<strong>\$1</strong>') // Bold
+                        .replace(/\n/g, '<br/>'); // New lines
+
+                    analysisContent.innerHTML = `<div class="p-2">${formattedResult}</div>`;
+
+                } catch (error) {
+                    console.error("--- [FRONTEND] AJAX GẶP LỖI! ---", error);
+                    analysisContent.innerHTML = `<p class="text-danger">Đã xảy ra lỗi trong quá trình phân tích. Vui lòng kiểm tra Console (F12) để biết thêm chi tiết.</p>`;
+                }
+            });
+        });
+    </script>
+}

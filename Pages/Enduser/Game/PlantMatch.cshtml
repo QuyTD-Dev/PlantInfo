@@ -1,0 +1,169 @@
+@page
+@model PlantInfo.Pages.Enduser.Game.PlantMatch
+@{
+    ViewData["Title"] = "Trò Chơi Vui: Đoán Tên Cây";
+}
+
+<link rel="stylesheet" href="~/css/enduser-plantmatch.css">
+<div class="game-body">
+    <div id="game-container">
+        <h1>Đoán Tên Cây!</h1>
+        <p>Hãy nhìn hình và chọn tên đúng cho loài cây này.</p>
+        <div id="score-tracker">Điểm: <span id="score">0</span></div>
+
+        <div id="loading-state">
+            <div class="spinner"></div>
+            <p>Đang chuẩn bị một thử thách mới cho bạn...</p>
+        </div>
+
+        <div id="game-state" style="display:none;">
+            <img id="plant-image" src="" alt="Hình ảnh một loài cây" />
+            <div id="options-container">
+                <!-- Các nút lựa chọn sẽ được JS tạo ra ở đây -->
+            </div>
+            <div id="result-container">
+                <div id="result-feedback" class="sr-only" aria-live="polite"></div>
+                <p id="fun-fact" style="display:none;"></p>
+                <button id="play-again-btn" style="display:none;">Chơi Vòng Mới</button>
+            </div>
+        </div>
+        <div id="error-state" style="display:none; color: red; margin-top: 1rem;"></div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('[Game] Script đã được tải và khởi chạy.');
+
+            // Lấy các phần tử DOM
+            const loadingState = document.getElementById('loading-state');
+            const gameState = document.getElementById('game-state');
+            const errorState = document.getElementById('error-state');
+            const plantImage = document.getElementById('plant-image');
+            const optionsContainer = document.getElementById('options-container');
+            const funFactEl = document.getElementById('fun-fact');
+            const playAgainBtn = document.getElementById('play-again-btn');
+            const scoreEl = document.getElementById('score');
+            const resultFeedbackEl = document.getElementById('result-feedback');
+
+            // Biến trạng thái game
+            let currentRoundData = null;
+            let score = 0;
+
+            async function fetchNewRound() {
+                console.groupCollapsed('🔄 [API Call] Bắt đầu vòng chơi mới');
+                console.log('Thời gian bắt đầu:', new Date().toLocaleTimeString());
+
+                // Thiết lập lại giao diện cho vòng mới
+                loadingState.style.display = 'block';
+                gameState.style.display = 'none';
+                errorState.style.display = 'none';
+                playAgainBtn.style.display = 'none';
+                funFactEl.style.display = 'none';
+                optionsContainer.innerHTML = '';
+
+                try {
+                    // LOG: Ghi lại URL đang được gọi. Dùng URL tương đối để gọi đúng handler của trang hiện tại.
+                    const fetchUrl = '?handler=NewRound';
+                    console.log('Đang gửi yêu cầu đến:', fetchUrl);
+                    
+                    const response = await fetch(fetchUrl);
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        console.error('Server trả về lỗi:', response.status, errorData);
+                        throw new Error(errorData.message || 'Lỗi server khi tải dữ liệu game.');
+                    }
+                    const data = await response.json();
+
+                    // DEBUG: Log dữ liệu thô nhận được từ server
+                    console.log('✅ Dữ liệu nhận được thành công:', data);
+
+                    currentRoundData = data;
+                    displayRound(data);
+                } catch (error) {
+                    console.error('[API Call] Đã xảy ra lỗi khi fetch dữ liệu:', error);
+                    loadingState.style.display = 'none';
+                    errorState.innerText = `Không thể tải trò chơi: ${error.message}. Vui lòng thử lại sau.`;
+                    errorState.style.display = 'block';
+                } finally {
+                    console.groupEnd();
+                }
+            }
+
+            function displayRound(data) {
+                console.groupCollapsed('🎨 [UI Update] Hiển thị vòng chơi');
+                console.log('Dữ liệu đang hiển thị:', data);
+
+                plantImage.src = data.imageUrl;
+                console.log('Đã cập nhật hình ảnh:', data.imageUrl);
+                plantImage.alt = `Hình ảnh của một loài cây, hãy đoán tên.`;
+
+                data.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.className = 'option-btn';
+                    button.innerText = option.name;
+                    button.dataset.id = option.id;
+                    button.addEventListener('click', handleOptionClick);
+                    optionsContainer.appendChild(button);
+                });
+                console.log('Đã tạo ' + data.options.length + ' nút lựa chọn.');
+
+                loadingState.style.display = 'none';
+                gameState.style.display = 'block';
+                console.log('Giao diện game đã được hiển thị.');
+                console.groupEnd();
+            }
+
+            function handleOptionClick(event) {
+                const selectedButton = event.target;
+                const selectedId = parseInt(selectedButton.dataset.id);
+                const correctId = currentRoundData.correctOptionId;
+
+                console.groupCollapsed('🖱️ [User Action] Người dùng đã chọn');
+                console.log('ID đã chọn:', selectedId, '| Tên:', selectedButton.innerText);
+                console.log('ID đúng:', correctId);
+
+                const allButtons = optionsContainer.querySelectorAll('.option-btn');
+                allButtons.forEach(btn => btn.disabled = true);
+
+                if (selectedId === correctId) {
+                    console.log('Kết quả: ✅ ĐÚNG');
+                    selectedButton.classList.add('correct');
+                    score += 10;
+                    scoreEl.innerText = score;
+                    resultFeedbackEl.innerText = "Chính xác!";
+                } else {
+                    console.warn('Kết quả: ❌ SAI');
+                    selectedButton.classList.add('incorrect');
+                    resultFeedbackEl.innerText = "Sai rồi!";
+                    const correctButton = optionsContainer.querySelector(`[data-id='${correctId}']`);
+                    if (correctButton) {
+                        correctButton.classList.add('correct');
+                    }
+                }
+
+                const correctOption = currentRoundData.options.find(o => o.id === correctId);
+                if (correctOption) {
+                    plantImage.alt = `Hình ảnh của cây ${correctOption.name}`;
+                }
+
+                setTimeout(() => {
+                    if (currentRoundData.funFact) {
+                        console.log('Hiển thị Fun Fact:', currentRoundData.funFact);
+                        funFactEl.innerText = currentRoundData.funFact;
+                        funFactEl.style.display = 'block';
+                    }
+                    playAgainBtn.style.display = 'inline-block';
+                }, 500);
+
+                console.groupEnd();
+            }
+
+            playAgainBtn.addEventListener('click', fetchNewRound);
+            fetchNewRound();
+        });
+    </script>
+}

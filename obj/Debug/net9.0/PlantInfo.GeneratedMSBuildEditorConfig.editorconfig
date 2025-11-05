@@ -1,0 +1,257 @@
+is_global = true
+build_property.TargetFramework = net9.0
+build_property.TargetFramework = net9.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = PlantInfo
+build_property.RootNamespace = PlantInfo
+build_property.ProjectDir = D:\WorkSpace\PlantInfo\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\WorkSpace\PlantInfo
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/WorkSpace/PlantInfo/Pages/Account/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWNjb3VudFxQcm9maWxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/AuditLogs/AuditLog.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQXVkaXRMb2dzXEF1ZGl0TG9nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/AuditLogs/_AuditLogTablePartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQXVkaXRMb2dzXF9BdWRpdExvZ1RhYmxlUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/Dashboard/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRGFzaGJvYXJkXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/Plants/Add.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGxhbnRzXEFkZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/Plants/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGxhbnRzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/Plants/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGxhbnRzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/Plants/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGxhbnRzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/Plants/_PlantFormPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGxhbnRzXF9QbGFudEZvcm1QYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/Plants/_PlantTablePartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGxhbnRzXF9QbGFudFRhYmxlUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/Reports/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUmVwb3J0c1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/Reports/PlantsReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUmVwb3J0c1xQbGFudHNSZXBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/Reports/ViewReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUmVwb3J0c1xWaWV3UmVwb3J0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/Reports/_ReportListPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUmVwb3J0c1xfUmVwb3J0TGlzdFBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/Users/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVXNlcnNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/Users/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVXNlcnNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Admin/Users/_UserListPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVXNlcnNcX1VzZXJMaXN0UGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Authentication/ForgotPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aGVudGljYXRpb25cRm9yZ290UGFzc3dvcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Authentication/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aGVudGljYXRpb25cTG9naW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Authentication/Logout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aGVudGljYXRpb25cTG9nb3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Authentication/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aGVudGljYXRpb25cUmVnaXN0ZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Authentication/ResetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aGVudGljYXRpb25cUmVzZXRQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/AI/AiChat.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxBSVxBaUNoYXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/AI/PlantNetIdentify.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxBSVxQbGFudE5ldElkZW50aWZ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Care/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxDYXJlXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Care/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxDYXJlXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Care/_CareListPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxDYXJlXF9DYXJlTGlzdFBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Categories/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxDYXRlZ29yaWVzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Categories/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxDYXRlZ29yaWVzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Categories/_CategoryListPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxDYXRlZ29yaWVzXF9DYXRlZ29yeUxpc3RQYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Diseases/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxEaXNlYXNlc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Diseases/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxEaXNlYXNlc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Diseases/_DiseaseListPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxEaXNlYXNlc1xfRGlzZWFzZUxpc3RQYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Game/PlantMatch.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxHYW1lXFBsYW50TWF0Y2guY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Plants/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxQbGFudHNcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Plants/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxQbGFudHNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Plants/_PlantListPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxQbGFudHNcX1BsYW50TGlzdFBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Search/Identify.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxTZWFyY2hcSWRlbnRpZnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Search/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxTZWFyY2hcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Search/SearchByDescription.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxTZWFyY2hcU2VhcmNoQnlEZXNjcmlwdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Search/_SearchListPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxTZWFyY2hcX1NlYXJjaExpc3RQYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Tags/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxUYWdzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Tags/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxUYWdzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Tags/_TagListPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxUYWdzXF9UYWdMaXN0UGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Taxonomy/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxUYXhvbm9teVxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Taxonomy/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxUYXhvbm9teVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Enduser/Taxonomy/_TaxonomyListPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5kdXNlclxUYXhvbm9teVxfVGF4b25vbXlMaXN0UGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXJyb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJpdmFjeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Shared/_AdminLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9BZG1pbkxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Shared/_EndUserLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9FbmRVc2VyTGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Shared/_EndUserLayoutLoggedln.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9FbmRVc2VyTGF5b3V0TG9nZ2VkbG4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/WorkSpace/PlantInfo/Pages/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-t5olty7ati

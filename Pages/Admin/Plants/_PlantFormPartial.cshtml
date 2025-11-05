@@ -1,0 +1,262 @@
+@model PlantInfo.Pages.Admin.Plants.IPlantFormModel
+
+<form method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Plant.PlantId" />
+
+    <div class="row g-3">
+        @* Thêm AI tự động điền dữ liệu*@
+        <div class="col-md-6">
+            <label asp-for="Plant.ScientificName" class="form-label"></label>
+            <input asp-for="Plant.ScientificName" class="form-control" />
+            <span asp-validation-for="Plant.ScientificName" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Plant.CommonName" class="form-label"></label>
+            <div class="input-group">
+                <input asp-for="Plant.CommonName" class="form-control" />
+                <button type="button" id="generate-ai-data" class="btn btn-primary">
+                    <i class="fas fa-magic"></i> Sinh dữ liệu AI
+                </button>
+            </div>
+        </div>
+        <div class="col-12">
+            <div id="ai-status" class="text-muted" style="display: none;">
+                <i class="fas fa-spinner fa-spin"></i> Đang yêu cầu AI tạo dữ liệu, vui lòng chờ...
+            </div>
+        </div>
+        <!-- Basic Info -->
+        @* <div class="col-md-6">
+            <label asp-for="Plant.ScientificName" class="form-label"></label>
+            <input asp-for="Plant.ScientificName" class="form-control" />
+            <span asp-validation-for="Plant.ScientificName" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Plant.CommonName" class="form-label"></label>
+            <input asp-for="Plant.CommonName" class="form-control" />
+        </div> *@
+        <div class="col-md-12">
+            <label asp-for="Plant.Description" class="form-label"></label>
+            <textarea asp-for="Plant.Description" class="form-control" rows="3"></textarea>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Plant.Origin" class="form-label"></label>
+            <input asp-for="Plant.Origin" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Plant.TooltipText" class="form-label"></label>
+            <input asp-for="Plant.TooltipText" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Plant.IsActive" class="form-label"></label>
+            <select asp-for="Plant.IsActive" class="form-select">
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+            </select>
+        </div>
+
+        <!-- Growth Type -->
+        <div class="col-md-4">
+            <label asp-for="Plant.GrowthTypeId" class="form-label"></label>
+            <select asp-for="Plant.GrowthTypeId" class="form-select" asp-items="Model.GrowthTypeOptions">
+                <option value="">-- Select Growth Type --</option>
+            </select>
+        </div>
+
+        <!-- Taxonomy -->
+        <div class="col-md-4">
+            <label asp-for="Plant.Taxonomy.Kingdom" class="form-label"></label>
+            <input asp-for="Plant.Taxonomy.Kingdom" class="form-control" />
+            <span asp-validation-for="Plant.Taxonomy.Kingdom" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Plant.Taxonomy.Phylum" class="form-label"></label>
+            <input asp-for="Plant.Taxonomy.Phylum" class="form-control" />
+            <span asp-validation-for="Plant.Taxonomy.Phylum" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Plant.Taxonomy.Class" class="form-label"></label>
+            <input asp-for="Plant.Taxonomy.Class" class="form-control" />
+            <span asp-validation-for="Plant.Taxonomy.Class" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Plant.Taxonomy.Order" class="form-label"></label>
+            <input asp-for="Plant.Taxonomy.Order" class="form-control" />
+            <span asp-validation-for="Plant.Taxonomy.Order" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Plant.Taxonomy.Family" class="form-label"></label>
+            <input asp-for="Plant.Taxonomy.Family" class="form-control" />
+            <span asp-validation-for="Plant.Taxonomy.Family" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Plant.Taxonomy.Genus" class="form-label"></label>
+            <input asp-for="Plant.Taxonomy.Genus" class="form-control" />
+            <span asp-validation-for="Plant.Taxonomy.Genus" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Plant.Taxonomy.Species" class="form-label"></label>
+            <input asp-for="Plant.Taxonomy.Species" class="form-control" />
+            <span asp-validation-for="Plant.Taxonomy.Species" class="text-danger"></span>
+        </div>
+
+        <!-- Created Info -->
+        @* <p><strong>Created By:</strong> @Model.Plant.CreatedBy</p>
+        <p><strong>Created At:</strong> @Model.Plant.CreatedAt.ToString("dd/MM/yyyy HH:mm")</p> *@
+
+        <!-- Classification Tabs -->
+        <div class="col-md-12">
+            <ul class="nav nav-tabs bg-light border rounded-top" id="classificationTabs" role="tablist"
+                style="background-color:#f8f9fa;">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active fw-bold text-primary" id="categories-tab" data-bs-toggle="tab"
+                        data-bs-target="#categories-pane" type="button" role="tab">
+                        <i class="fas fa-folder-open me-1"></i> Categories
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-bold text-success" id="tags-tab" data-bs-toggle="tab"
+                        data-bs-target="#tags-pane" type="button" role="tab">
+                        <i class="fas fa-tags me-1"></i> Tags
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-bold text-danger" id="diseases-tab" data-bs-toggle="tab"
+                        data-bs-target="#diseases-pane" type="button" role="tab">
+                        <i class="fas fa-virus me-1"></i> Diseases
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content border border-top-0 p-3 bg-white rounded-bottom shadow-sm"
+                id="classificationTabsContent">
+                <!-- Categories -->
+                <div class="tab-pane fade show active" id="categories-pane" role="tabpanel"
+                    aria-labelledby="categories-tab">
+                    <div class="input-group mb-2">
+                        <span class="input-group-text bg-white">
+                            <i class="fas fa-search text-muted"></i>
+                        </span>
+                        <input type="text" id="searchCategories" class="form-control"
+                            placeholder="Search categories...">
+                    </div>
+                    <select id="categoriesSelect" asp-for="SelectedCategoryIds" class="form-select select2"
+                        asp-items="Model.CategoryOptions" multiple="multiple"></select>
+                </div>
+
+                <!-- Tags -->
+                <div class="tab-pane fade" id="tags-pane" role="tabpanel" aria-labelledby="tags-tab">
+                    <div class="input-group mb-2">
+                        <span class="input-group-text bg-white">
+                            <i class="fas fa-search text-muted"></i>
+                        </span>
+                        <input type="text" id="searchTags" class="form-control" placeholder="Search tags...">
+                    </div>
+                    <select id="tagsSelect" asp-for="SelectedTagIds" class="form-select select2"
+                        asp-items="Model.TagOptions" multiple="multiple"></select>
+                </div>
+
+                <!-- Diseases -->
+                <div class="tab-pane fade" id="diseases-pane" role="tabpanel" aria-labelledby="diseases-tab">
+                    <div class="input-group mb-2">
+                        <span class="input-group-text bg-white">
+                            <i class="fas fa-search text-muted"></i>
+                        </span>
+                        <input type="text" id="searchDiseases" class="form-control" placeholder="Search diseases...">
+                    </div>
+                    <select id="diseasesSelect" asp-for="SelectedDiseaseIds" class="form-select select2"
+                        asp-items="Model.DiseaseOptions" multiple="multiple"></select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Images -->
+        <div class="col-md-12">
+            <label>Current Images</label>
+            <div class="row">
+                @foreach (var img in Model.Plant.PinfoPlantImages)
+                {
+                    <div class="col-md-3 mb-3">
+                        <img src="@img.FilePath" alt="@img.FileName" class="img-fluid rounded shadow-sm mb-1 plant-image" />
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="RemoveImageIds" value="@img.ImageId"
+                                id="removeImg_@img.ImageId" />
+                            <label class="form-check-label" for="removeImg_@img.ImageId">Remove</label>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Upload New Images (Files) -->
+        <div class="col-md-12">
+            <label>Upload New Images (Files)</label>
+            <input type="file" asp-for="UploadImages" class="form-control" multiple data-val="false" />
+        </div>
+
+        <!-- Upload New Images (URLs) -->
+        <div class="col-md-12 mt-2">
+            <label>Or Add Image URLs</label>
+            <div id="imageUrls">
+                <div class="row g-2 mb-2">
+                    <div class="col-md-12">
+                        <input type="text" name="ImageUrls[0]" class="form-control"
+                            placeholder="https://example.com/image.jpg" />
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="addImageUrl">
+                <i class="fas fa-plus me-1"></i> Add Image URL
+            </button>
+        </div>
+
+        <!-- Care Instructions -->
+        @* <div class="col-md-12 mt-3">
+            <label>Care Instructions</label>
+            <div id="careInstructions">
+                @for (int i = 0; i < Model.CareInstructions.Count; i++)
+                {
+                    <div class="row g-2 mb-2">
+                        <div class="col-md-12">
+                            <input type="text" name="CareInstructions[@i].Content"
+                                value="@Model.CareInstructions[i].Content" class="form-control"
+                                placeholder="Instruction content" />
+                        </div>
+                    </div>
+                }
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="addCareInstruction">
+                <i class="fas fa-plus me-1"></i> Add Instruction
+            </button>
+        </div> *@
+        <div id="careInstructions">
+            @for (int i = 0; i < Model.CareInstructions.Count; i++)
+            {
+                <div class="row g-2 mb-2 care-row">
+                    <div class="col-md-11">
+                        <input type="text" name="CareInstructions[@i].Content" value="@Model.CareInstructions[i].Content"
+                            class="form-control" placeholder="Instruction content" />
+                    </div>
+                    <div class="col-md-1 d-flex align-items-center">
+                        <button type="button" class="btn btn-sm btn-danger remove-care">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="addCareInstruction">
+            <i class="fas fa-plus me-1"></i> Add Instruction
+        </button>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save me-1"></i> Save Plant
+        </button>
+        <a asp-page="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-1"></i> Cancel
+        </a>
+    </div>
+</form>

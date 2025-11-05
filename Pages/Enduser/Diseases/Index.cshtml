@@ -1,0 +1,184 @@
+@* @page
+@model PlantInfo.Pages.Enduser.Diseases.IndexModel
+@{
+    ViewData["Title"] = "Bệnh cây trồng";
+}
+<link rel="stylesheet" href="~/css/enduser-diseases.css" />
+
+<div class="container py-5">
+    <h2 class="text-center text-danger mb-4">Các bệnh thường gặp ở cây trồng</h2>
+
+    <!-- Thanh tìm kiếm có gợi ý -->
+    <form method="get" class="row g-3 mb-4" id="diseaseSearchForm">
+        <div class="col-md-10">
+            <input type="text" name="keyword" class="form-control" id="diseaseSearchInput"
+                   placeholder="Tìm bệnh cây..." autocomplete="off" value="@Model.Keyword" />
+            <ul class="list-group position-absolute" id="searchSuggestions" style="z-index: 2; display: none; max-height: 200px; overflow-y: auto;"></ul>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-danger">Tìm kiếm</button>
+        </div>
+    </form>
+
+    <!-- Container cho partial AJAX -->
+    <div id="diseaseListContainer">
+        @await Html.PartialAsync("_DiseaseListPartial", Model)
+    </div>
+</div>
+
+@section Scripts {
+
+<script>
+$(document).on('click', '.disease-page-link', function (e) {
+    e.preventDefault();
+    const url = $(this).attr('href');
+    $.get('/Enduser/Diseases?handler=DiseaseListPartial&' + url.split('?')[1], function (html) {
+        $('#diseaseListContainer').html(html);
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu trang!');
+    });
+});
+
+$('#diseaseSearchForm').on('submit', function(e) {
+    e.preventDefault();
+    const query = $(this).serialize();
+    $.get('/Enduser/Diseases?handler=DiseaseListPartial&' + query, function (html) {
+        $('#diseaseListContainer').html(html);
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu!');
+    });
+});
+
+// Autocomplete gợi ý
+$('#diseaseSearchInput').on('input', function () {
+    const val = $(this).val();
+    if (val.length < 1) {
+        $('#searchSuggestions').hide();
+        return;
+    }
+    $.get('/Enduser/Diseases?handler=Suggestions&query=' + encodeURIComponent(val), function (data) {
+        const list = $('#searchSuggestions');
+        list.empty();
+        if (data.length === 0) {
+            list.hide();
+            return;
+        }
+        data.forEach(function (item) {
+            list.append('<li class="list-group-item suggestion-item" style="cursor:pointer;">' + item + '</li>');
+        });
+        list.show();
+    });
+});
+$(document).on('click', '.suggestion-item', function () {
+    $('#diseaseSearchInput').val($(this).text());
+    $('#searchSuggestions').hide();
+});
+$(document).click(function (e) {
+    if (!$(e.target).closest('#diseaseSearchInput').length) {
+        $('#searchSuggestions').hide();
+    }
+});
+</script>
+} *@
+
+@page
+@model PlantInfo.Pages.Enduser.Diseases.IndexModel
+@{
+    ViewData["Title"] = "Bệnh cây trồng";
+    @* Layout = "_EndUserLayout"; *@
+}
+
+@section Styles {
+    @* Nạp file CSS chung và riêng *@
+    <link rel="stylesheet" href="~/css/enduser-style.css" />
+    <link rel="stylesheet" href="~/css/enduser-diseases.css" />
+    
+    @* Thêm Google Fonts và Font Awesome (cho icon) *@
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+}
+
+<div class="container py-5">
+    @* Thêm lớp .theme-warning để đổi màu tiêu đề *@
+    <h1 class="page-header theme-warning">Các bệnh thường gặp ở cây trồng</h1>
+
+    @* Thêm lớp .theme-warning để đổi màu thanh tìm kiếm *@
+    <div class="search-bar-wrapper theme-warning">
+        <form method="get" class="row g-3 align-items-center" id="diseaseSearchForm">
+            <div class="col-md-10 position-relative">
+                <input type="text" name="keyword" class="form-control" id="diseaseSearchInput"
+                       placeholder="Tìm kiếm theo tên bệnh..." autocomplete="off" value="@Model.Keyword" />
+                <ul class="list-group position-absolute w-100" id="searchSuggestions" 
+                    style="z-index: 1000; display: none; max-height: 250px; overflow-y: auto;"></ul>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Container cho partial AJAX -->
+    <div id="diseaseListContainer">
+        @await Html.PartialAsync("_DiseaseListPartial", Model)
+    </div>
+</div>
+
+@section Scripts {
+@* Giữ nguyên phần Scripts, có thể thêm cuộn mượt *@
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).on('click', '.disease-page-link', function (e) {
+    e.preventDefault();
+    const url = $(this).attr('href');
+    $.get('/Enduser/Diseases?handler=DiseaseListPartial&' + url.split('?')[1], function (html) {
+        $('#diseaseListContainer').html(html);
+        $('html, body').animate({ scrollTop: $('#diseaseListContainer').offset().top - 20 }, 'smooth');
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu trang!');
+    });
+});
+
+$('#diseaseSearchForm').on('submit', function(e) {
+    e.preventDefault();
+    const query = $(this).serialize();
+    $.get('/Enduser/Diseases?handler=DiseaseListPartial&' + query, function (html) {
+        $('#diseaseListContainer').html(html);
+    }).fail(function (xhr) {
+        alert('Không thể tải dữ liệu!');
+    });
+});
+
+// Autocomplete gợi ý...
+$('#diseaseSearchInput').on('input', function () {
+    const val = $(this).val();
+    if (val.length < 1) {
+        $('#searchSuggestions').hide();
+        return;
+    }
+    $.get('/Enduser/Diseases?handler=Suggestions&query=' + encodeURIComponent(val), function (data) {
+        const list = $('#searchSuggestions');
+        list.empty();
+        if (data.length === 0) {
+            list.hide();
+            return;
+        }
+        data.forEach(function (item) {
+            list.append('<li class="list-group-item suggestion-item" style="cursor:pointer;">' + item + '</li>');
+        });
+        list.show();
+    });
+});
+$(document).on('click', '.suggestion-item', function () {
+    $('#diseaseSearchInput').val($(this).text());
+    $('#searchSuggestions').hide();
+    $('#diseaseSearchForm').submit();
+});
+$(document).click(function (e) {
+    if (!$(e.target).closest('.search-bar-wrapper').length) {
+        $('#searchSuggestions').hide();
+    }
+});
+</script>
+}

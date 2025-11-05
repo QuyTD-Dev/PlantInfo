@@ -1,0 +1,77 @@
+@* @model PlantInfo.Pages.Enduser.Taxonomy.IndexModel
+
+<div class="row">
+    @foreach (var tax in Model.Taxonomies)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">@tax.Family</h5>
+                    <p class="card-text">Chi: @tax.Genus | Lớp: @tax.Class</p>
+                    <a href="/Enduser/Taxonomy/Details/@tax.TaxonomyId" class="btn btn-outline-success">Xem cây thuộc nhóm</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<nav aria-label="Taxonomy pagination">
+    <ul class="pagination justify-content-center">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                <a class="page-link taxonomy-page-link"
+                   href="?keyword=@Model.Keyword&CurrentPage=@i"
+                   data-page="@i">
+                    @i
+                </a>
+            </li>
+        }
+    </ul>
+</nav> *@
+
+@model PlantInfo.Pages.Enduser.Taxonomy.IndexModel
+
+<div class="row">
+    @foreach (var tax in Model.Taxonomies)
+    {
+        <div class="col-lg-4 col-md-6 mb-4">
+            @* Sử dụng lớp .taxonomy-card mới *@
+            <div class="card h-100 taxonomy-card">
+                <div class="card-body d-flex flex-column">
+                    @* Icon biểu trưng cho sự phân loại, cấu trúc *@
+                    <i class="fas fa-sitemap taxonomy-card-icon"></i>
+                    
+                    <h5 class="card-title">Họ: @tax.Family</h5>
+                    
+                    <div class="taxonomy-details">
+                        <p><span class="detail-label">Chi:</span> @tax.Genus</p>
+                        <p><span class="detail-label">Lớp:</span> @tax.Class</p>
+                    </div>
+
+                    <hr />
+                    
+                    <a href="/Enduser/Taxonomy/Details/@tax.TaxonomyId" class="btn btn-outline-primary align-self-start">Xem cây</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Taxonomy pagination" class="mt-4">
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                    <a class="page-link taxonomy-page-link"
+                       href="?keyword=@Model.Keyword&CurrentPage=@i"
+                       data-page="@i">
+                        @i
+                    </a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

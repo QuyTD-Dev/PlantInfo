@@ -1,0 +1,71 @@
+@* @model PlantInfo.Pages.Enduser.Tags.IndexModel
+
+<div class="row">
+    @foreach (var tag in Model.Tags)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">@tag.Name</h5>
+                    <p class="card-text">@tag.Description</p>
+                    <a href="/Enduser/Tags/Details/@tag.TagId" class="btn btn-outline-success">Xem cây có thẻ này</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<nav aria-label="Tag pagination">
+    <ul class="pagination justify-content-center">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                <a class="page-link tag-page-link"
+                   href="?keyword=@Model.Keyword&CurrentPage=@i"
+                   data-page="@i">
+                    @i
+                </a>
+            </li>
+        }
+    </ul>
+</nav> *@
+
+@model PlantInfo.Pages.Enduser.Tags.IndexModel
+
+@if (Model.Tags.Any())
+{
+    @* Sử dụng container mới cho đám mây thẻ *@
+    <div class="tag-cloud-container">
+        @foreach (var tag in Model.Tags)
+        {
+            @* Mỗi tag là một thẻ <a> được style thành viên thuốc *@
+            <a href="/Enduser/Tags/Details/@tag.TagId" class="tag-pill">
+                <i class="fas fa-tag me-2"></i>
+                <span>@tag.Name</span>
+            </a>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-warning text-center mt-3">Không tìm thấy thẻ nào phù hợp.</div>
+}
+
+
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Tag pagination" class="mt-5">
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                    <a class="page-link tag-page-link"
+                       href="?keyword=@Model.Keyword&CurrentPage=@i"
+                       data-page="@i">
+                        @i
+                    </a>
+                </li>
+            }
+        </ul>
+    </nav>
+}
